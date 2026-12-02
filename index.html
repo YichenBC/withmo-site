@@ -835,7 +835,7 @@
           <div class="hero-actions">
             <a class="btn btn-primary" data-apk-link href="#download">
               <span>下载 Android 内测版</span>
-              <span data-version-badge>v0.15.2</span>
+              <span data-version-badge>v0.16.0</span>
             </a>
             <a class="btn btn-secondary" data-ios-link href="#download">
               <span data-ios-label>申请 iOS TestFlight</span>
@@ -1091,14 +1091,14 @@
           <article class="channel-card is-primary">
             <div>
               <span class="channel-badge">Android 直接安装 · 无需 Google Play</span>
-              <h3>Android 官方签名 APK（<span data-version-badge>v0.15.2</span>）</h3>
-              <p>适配主流 64 位安卓手机（小米 / 华为 / OPPO / vivo / 三星 / Pixel），安装包约 56 MB，内测期免费体验。</p>
+              <h3>Android 官方签名 APK（<span data-version-badge>v0.16.0</span>）</h3>
+              <p>适配主流 64 位安卓手机（小米 / 华为 / OPPO / vivo / 三星 / Pixel），安装包约 64 MB，内测期免费体验。</p>
               <ol class="install-steps">
                 <li>若从微信或小红书进入，请先点右上角选择<strong>「在浏览器打开」</strong>。</li>
                 <li>点击下方按钮下载 Android APK 安装包并打开。</li>
-                <li>首次安装如系统提示「允许来自此来源的应用」，勾选允许即可完成安装。</li>
+                <li>首次安装如系统提示「允许来自此来源的应用」，勾选允许即可完成安装（若曾装过旧测试版，登录后云端记忆会自动同步）。</li>
               </ol>
-              <div class="checksum-line" id="apk-checksum">SHA-256: c1caeb90c83366dd541ca2d0726caca5a3d919d044598b975a337bb46e482038</div>
+              <div class="checksum-line" id="apk-checksum">SHA-256: 684ac12790d80915ec4ec9c72fd5ee0fe4f70b13cac40417157edf51c3a8fffd</div>
             </div>
             <div>
               <a class="btn btn-primary" data-apk-link href="#">立即下载 Android 安装包</a>
@@ -1160,10 +1160,10 @@
     // 发布配置：更新版本或切换 GitHub Releases / TestFlight 链接时只需改这里
     // =========================================================================
     const SITE_CONFIG = {
-      androidVersion: 'v0.15.2',
-      // 托管于零源码公开仓库 YichenBC/withly-site 的 GitHub Releases（仅含签名二进制 APK）
-      androidApkUrl: 'https://github.com/YichenBC/withly-site/releases/download/v0.15.2/withly-0.15.2-v88-arm64.apk',
-      androidSha256: 'c1caeb90c83366dd541ca2d0726caca5a3d919d044598b975a337bb46e482038',
+      androidVersion: 'v0.16.0',
+      // 托管于零源码公开仓库 YichenBC/withmo-site 的 GitHub Releases（仅含签名二进制 APK）
+      androidApkUrl: 'https://github.com/YichenBC/withmo-site/releases/download/v0.16.0/withmo-0.16.0-v89-arm64.apk',
+      androidSha256: '684ac12790d80915ec4ec9c72fd5ee0fe4f70b13cac40417157edf51c3a8fffd',
       // 拿到苹果公开 TestFlight 链接后填入，如 'https://testflight.apple.com/join/XXXXXXXX'
       iosTestFlightUrl: '',
       supportEmail: 'gongyc18@gmail.com',
