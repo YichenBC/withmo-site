@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>拾光（Withmo）服务条款</title>
+  <title>拾光（Withmo）服务条款 · Terms of Service</title>
   <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="canonical" href="https://withmo.app/terms" />
   <style>
     :root {
       --canvas: #FAF8F3;
@@ -22,23 +23,53 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
       background: var(--canvas);
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
     }
     main {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 28px 20px 72px;
+      padding: 24px 20px 76px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
     }
     .back-nav {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
+      min-height: 40px;
       font-size: 14px;
       color: var(--ink-secondary);
-      margin-bottom: 12px;
     }
     .back-nav:hover { color: var(--brand); text-decoration: none; }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
     .brand {
       font-size: 13px;
       letter-spacing: 3px;
@@ -88,53 +119,179 @@
       color: var(--ink-secondary);
       text-align: center;
     }
+    [data-lang-pane] { display: none; }
+    [data-lang-pane].is-active { display: block; }
   </style>
 </head>
 <body>
   <main>
-    <a class="back-nav" href="./index.html">← 返回拾光首页</a>
-    <div class="brand">拾光 · WITHMO</div>
-    <h1>服务条款（内测版）</h1>
-    <div class="meta">
-      <div><strong>更新日期：</strong>2026 年 11 月 30 日</div>
-      <div><strong>服务提供方：</strong>Withmo</div>
-      <div><strong>支持联系邮箱：</strong><a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a></div>
+    <div class="topbar">
+      <a class="back-nav" href="./index.html" id="back-link">← 返回拾光首页</a>
+      <div class="lang-switch" role="group" aria-label="Language / 语言切换">
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
     </div>
 
-    <div class="card">
-      <h2>一、服务内容</h2>
-      <p>拾光（Withmo）是一款轻记录与 AI 伙伴情绪视觉回应应用。你可以记录文字、心情或照片，由你选择的官方伙伴或你上传的自家宠物/形象生成专属视觉回应并归档到日历与图册中。</p>
-    </div>
+    <!-- ==================== CHINESE ==================== -->
+    <article data-lang-pane="zh" class="is-active" lang="zh-CN">
+      <div class="brand">拾光 · WITHMO</div>
+      <h1>服务条款</h1>
+      <div class="meta">
+        <div><strong>生效与更新日期：</strong>2026 年 12 月 2 日</div>
+        <div><strong>服务提供方：</strong>Withmo（<code>com.withmo.app</code> · <a href="https://withmo.app">withmo.app</a>）</div>
+        <div><strong>支持、举报与版权联系邮箱：</strong><a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a></div>
+      </div>
 
-    <div class="card">
-      <h2>二、内测免费政策与正式按次包规则</h2>
-      <ol>
-        <li><strong>内测免费开放：</strong>当前内测期间，记录瞬间与生成伙伴回应均<strong>免费开放，不扣次数、不收取任何费用</strong>；内测结束或开放正式购买前，我们会在 App 内提前通知，<strong>绝不静默自动扣费或自动转订阅</strong>。</li>
-        <li><strong>正式期「永不过期按次买断包」：</strong>正式开放后主推小额按次买断包（如 10 次 / 20 次 / 50 次），<strong>永不过期、没有月底清零压力、无需自动续费</strong>，按需使用。每次生成伙伴回应图（或你主动开启后的每封伙伴主动来信）消耗 1 次回应次数，仅当图片生成并成功交付后扣除。</li>
-        <li><strong>明确失败自动退回：</strong>因网络异常、模型服务故障或审核拦截导致未成功交付图片时，系统自动退回本次预留次数，不扣费。</li>
-        <li><strong>退款与售后：</strong>正式开放应用商店内购后，充值订单与退款遵守 Apple App Store / Google Play 或对应渠道的官方支付与退款政策；如因系统异常造成重复扣次或异常扣款，请联系 <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a> 核实退回。</li>
-      </ol>
-    </div>
+      <div class="card">
+        <h2>一、服务性质、AI 身份披露与使用资格</h2>
+        <ol>
+          <li><strong>服务内容：</strong>拾光（Withmo）是一款轻记录与 AI 视觉伙伴情绪回应应用。你可以记录日常文字、心情或照片，由官方原创伙伴或你自定义的宠物/自设形象生成专属回应画并归档到日历与图册中。</li>
+          <li><strong>AI 虚拟身份明确披露：</strong>拾光中的所有伙伴均为<strong>人工智能驱动的虚构程序角色，而非真实人类</strong>。其文字与插画属于轻陪伴与艺术表达，<strong>绝不构成医疗诊断、心理治疗、危机干预、法律或财务建议</strong>。如你正面临严重心理危机或紧急情况，请立即联系当地专业医疗机构或心理援助热线。</li>
+          <li><strong>年龄资格：</strong>使用本服务须年满 <strong>13 周岁</strong>（若你所在国家/地区规定的数字同意最低年龄更高，以当地法律为准）；13 至 18 周岁未成年人须在监护人同意下使用。</li>
+        </ol>
+      </div>
 
-    <div class="card">
-      <h2>三、用户内容与版权说明</h2>
-      <ol>
-        <li><strong>你的内容归你所有：</strong>你在拾光中输入的文字、上传的宠物照/个人形象照与生活照片，其所有权与相关权利仍归你本人所有。请确保你上传的照片不侵犯他人肖像权、隐私权或著作权。</li>
-        <li><strong>生成作品的使用：</strong>你通过拾光生成的伙伴回应图可用于个人保存、设壁纸及在社交媒体分享展示；请勿将其用于违法违规、侵害他人合法权益或商业侵权用途。</li>
-        <li><strong>AI 生成提示：</strong>伙伴的文字回应与插画由人工智能模型根据你的记录实时生成，属于温暖陪伴与艺术表达，<strong>不构成专业医疗、心理诊疗、法律或财务建议</strong>。</li>
-      </ol>
-    </div>
+      <div class="card">
+        <h2>二、内测免费政策、虚拟回应次数（按次包）与退款规则</h2>
+        <ol>
+          <li><strong>内测免费与零静默扣费：</strong>当前内测期间，记录瞬间与生成伙伴回应均<strong>免费开放，不扣次数、不收费</strong>；内测结束或开放正式内购前会在 App 内显著提前通知，<strong>绝不静默自动扣费或自动转月订阅</strong>。</li>
+          <li><strong>消耗型按次买断包（Credits / Response Passes）：</strong>正式开放后主推小额按次买断包（如 10 次 / 20 次 / 50 次），<strong>永不过期、无月底清零压力</strong>。每次成功生成并交付一张伙伴回应图（或你主动开启后的每封伙伴主动来信）消耗 1 次回应次数。</li>
+          <li><strong>虚拟权益定性：</strong>购买的回应次数/积分属于在拾光应用内使用的<strong>有限、不可转让、不可转售、不可兑现法定货币的虚拟使用权</strong>（无现金价值）。你如主动执行「永久注销账号」，账户内剩余未使用的次数将同步作废且不折现退还。</li>
+          <li><strong>明确失败自动退回：</strong>因网络异常、上游模型故障或安全过滤导致未能成功交付图片时，系统自动退回本次预留次数，不扣费。</li>
+          <li><strong>商店支付、退款与定价调整：</strong>正式上架后的所有应用内购买均通过 <strong>Apple App Store</strong> 或 <strong>Google Play</strong> 官方支付渠道结算，订单取消与退款遵循对应应用商店的官方政策（开发者后台无权直接退还苹果/谷歌商店订单；若因系统异常造成重复扣次，请联系 <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a> 核实补发）。我们保留提前公告后调整未来新购包定价或单次消耗规则的权利。</li>
+        </ol>
+      </div>
 
-    <div class="card">
-      <h2>四、账号安全、合理使用与条款变更</h2>
-      <ul>
-        <li>请妥善保管你的登录邮箱与密码；你可随时在「我的 → 隐私与数据」中自助导出记录或永久删除账号。</li>
-        <li>请勿通过自动化脚本、逆向接口或恶意高频请求滥用生成服务，否则我们有权限制或中止相关账号访问。</li>
-        <li>随着产品迭代与正式商业化推进，我们可能会适时修订本条款，并在生效前通过应用内公告告知。</li>
-      </ul>
-    </div>
+      <div class="card">
+        <h2>三、用户内容、安全红线与不当内容举报</h2>
+        <ol>
+          <li><strong>内容权属：</strong>你输入的日记文字、上传的宠物照与生活照片所有权仍归你本人所有；你授予 Withmo 在提供本服务所必需的有限范围内存储、处理并调用 AI 接口生成当次作品的许可。你通过拾光生成的作品可用于个人保存、壁纸及日常社交分享。</li>
+          <li><strong>严格禁止的行为（含反 Deepfake 与未成年人保护）：</strong>你承诺不上传、不诱导生成以下内容：
+            <ul>
+              <li>涉及未成年人色情或剥削（CSAM）的任何内容；</li>
+              <li>未经本人同意的他人肖像换脸、私密/色情伪造图像（NCII / Deepfake）或侵害他人隐私权、肖像权、著作权、商标权的素材；</li>
+              <li>暴力、自残诱导、仇恨骚扰、诈骗或其他违法违规内容；</li>
+              <li>自动化脚本刷量、逆向接口、绕过安全过滤或恶意攻击服务。</li>
+            </ul>
+          </li>
+          <li><strong>举报与处置机制：</strong>若发现伙伴生成了令人不适、冒犯或不当的内容，你可随时在 App 内的作品反馈入口提交，或发邮件至 <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a> 举报。我们有权拦截违规生成、移除违规内容或中止/终止违规账号访问。</li>
+        </ol>
+      </div>
 
-    <footer>Withmo · 拾光（Withmo） · <a href="./index.html">返回首页</a> · <a href="./privacy.html">查看隐私政策</a></footer>
+      <div class="card">
+        <h2>四、版权投诉与下架通道（DMCA / 侵权通知）</h2>
+        <p>我们尊重所有创作者与权利人的知识产权。如果你认为拾光中的任何内容（包括社区纯文字风格卡或用户相关素材）侵犯了你的著作权、商标权或肖像权，请发送邮件至 <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a>，注明涉事内容位置、权属证明及联系方式，我们将在核实后及时采取移除或屏蔽措施。</p>
+      </div>
+
+      <div class="card">
+        <h2>五、免责声明与责任上限</h2>
+        <ol>
+          <li><strong>按现状提供（AS IS）：</strong>本服务按「现状」与「可用」基础提供。人工智能生成具有概率性，我们不保证生成画作与文字绝对无误、符合特定商业预期或服务永不中断。</li>
+          <li><strong>责任上限：</strong>在适用法律允许的最大范围内，Withmo 不对任何间接损失、附带损失、利润损失或数据丢失承担责任；对于因本服务引发或与之相关的任何索赔，Withmo 承担的累计赔偿责任总额<strong>不超过你在索赔发生前 12 个月内向 Withmo 实际支付的费用总额（或 50 美元，以适用法律允许范围内较高者为限）</strong>。本条不影响法律强制规定不得免除的消费者法定权利。</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>六、条款变更与账号终止</h2>
+        <p>你可随时在 App「我的 → 隐私与数据」中自助导出记录或永久删除账号。我们可能随产品演进修订本条款，重大变更前会在 App 内提前通知；继续使用即视为同意更新后的条款。如有疑问，请联系 <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a>。</p>
+      </div>
+
+      <footer>Withmo · 拾光（com.withmo.app） · <a href="./index.html">返回首页</a> · <a href="./privacy.html">查看隐私政策</a></footer>
+    </article>
+
+    <!-- ==================== ENGLISH ==================== -->
+    <article data-lang-pane="en" lang="en">
+      <div class="brand">WITHMO · 拾光</div>
+      <h1>Terms of Service</h1>
+      <div class="meta">
+        <div><strong>Effective &amp; Last Updated:</strong> December 2, 2026</div>
+        <div><strong>Service Operator:</strong> Withmo (<code>com.withmo.app</code> · <a href="https://withmo.app">withmo.app</a>)</div>
+        <div><strong>Support, Safety &amp; Copyright Contact:</strong> <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a></div>
+      </div>
+
+      <div class="card">
+        <h2>1. Nature of the Service, AI Disclosure &amp; Eligibility</h2>
+        <ol>
+          <li><strong>The Service:</strong> Withmo is a lightweight moment-journaling and AI visual companion application. You can record brief notes, moods, or photos, and receive bespoke illustrated responses from original official companions or your own customized pet/character companion, archived in your calendar and gallery.</li>
+          <li><strong>Explicit AI Disclosure &amp; No Professional Advice:</strong> All companions in Withmo are <strong>fictional artificial intelligence programs, not real human beings</strong>. Generated text and illustrations are intended solely for light emotional companionship and creative expression. They <strong>do not constitute medical, psychiatric, therapeutic, crisis-intervention, legal, or financial advice</strong>. If you are experiencing a mental-health emergency, please immediately contact local emergency services or a qualified professional.</li>
+          <li><strong>Eligibility:</strong> You must be at least <strong>13 years old</strong> (or the higher minimum digital consent age in your jurisdiction) to use Withmo. Users under the age of majority (18) must have parent or guardian consent.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>2. Beta Free Access, Virtual Credits (Consumables) &amp; Refunds</h2>
+        <ol>
+          <li><strong>Beta Period &amp; No Silent Auto-Renewal:</strong> During the current beta, journaling and companion artwork generation are free of charge. Before paid features launch, we will give clear advance notice in-app; we will <strong>never silently convert beta accounts into auto-renewing subscriptions</strong>.</li>
+          <li><strong>Consumable Credit Packs (Response Passes):</strong> Once paid packs launch, Withmo primarily offers small consumable credit packs (e.g., 10 / 20 / 50 responses) that <strong>do not expire</strong>. Each successfully delivered companion artwork (or opted-in proactive letter) consumes 1 credit.</li>
+          <li><strong>Nature of Virtual Credits:</strong> Credits represent a <strong>limited, personal, non-transferable, non-resalable virtual license</strong> usable only inside Withmo, with <strong>no monetary or cash value</strong>. If you permanently delete your account, any remaining unused credits are forfeited without cash refund.</li>
+          <li><strong>Automatic Credit Restoration on Failure:</strong> If an image generation fails to deliver due to network failure, model outage, or automated safety filtering, the reserved credit is automatically returned to your balance.</li>
+          <li><strong>App Store / Google Play Billing &amp; Refunds:</strong> All In-App Purchases are billed and processed exclusively by <strong>Apple App Store</strong> or <strong>Google Play</strong>. Refund requests are governed by Apple's or Google's official refund policies (we cannot directly refund App Store transactions; for duplicate deductions caused by a verified technical error, email <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a> for credit restoration). We reserve the right to adjust future credit pack pricing or credit costs with reasonable advance notice.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>3. User Content, Safety Rules &amp; Reporting Objectionable Outputs</h2>
+        <ol>
+          <li><strong>Ownership &amp; Limited License:</strong> You retain ownership of the text and photos you submit. You grant Withmo a limited, revocable license solely to store, process, and transmit your inputs to AI providers as needed to deliver the service to you. You may save, use as wallpaper, and share your generated keepsakes for personal, non-infringing purposes.</li>
+          <li><strong>Prohibited Conduct (Including Anti-Deepfake &amp; Child Safety):</strong> You agree not to upload inputs or attempt to generate:
+            <ul>
+              <li>Any child sexual abuse or exploitation material (CSAM/CSAE);</li>
+              <li>Non-consensual intimate imagery (NCII), deceptive deepfakes of real individuals, or content violating another person's privacy, publicity, copyright, or trademark rights;</li>
+              <li>Self-harm encouragement, hate speech, harassment, illegal acts, or sexually explicit content;</li>
+              <li>Automated scraping, reverse engineering, rate-limit evasion, or attempts to bypass safety filters.</li>
+            </ul>
+          </li>
+          <li><strong>Reporting &amp; Enforcement:</strong> You may report any offensive, inappropriate, or unexpected AI output directly through the in-app artwork feedback feature or by emailing <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a>. We reserve the right to filter outputs, remove violating material, or suspend/terminate accounts that breach these Terms.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>4. Copyright &amp; DMCA Takedown Procedure</h2>
+        <p>We respect intellectual property and portrait rights. If you believe any content in Withmo (including community text-only persona templates or related material) infringes your copyright, trademark, or portrait rights, please email <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a> with identification of the material, proof of ownership, and your contact information. We will review and promptly remove or disable access to verified infringing material.</p>
+      </div>
+
+      <div class="card">
+        <h2>5. Disclaimers &amp; Limitation of Liability</h2>
+        <ol>
+          <li><strong>"AS IS" Disclaimer:</strong> Withmo is provided on an <strong>"AS IS" and "AS AVAILABLE"</strong> basis without warranties of any kind, express or implied. Because generative AI is probabilistic, we do not guarantee that outputs will always be accurate, unique, error-free, or uninterrupted.</li>
+          <li><strong>Limitation of Liability:</strong> To the maximum extent permitted by applicable law, Withmo shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or loss of data or profits. In all cases, Withmo's total aggregate liability arising out of or relating to the service shall not exceed <strong>the total amount you actually paid to Withmo in the 12 months preceding the claim, or USD $50, whichever is greater</strong>. Nothing in these Terms limits consumer rights that cannot be waived under mandatory local law.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>6. Termination &amp; Changes</h2>
+        <p>You may export your data or permanently delete your account at any time under <em>Profile → Privacy &amp; Data</em>. We may update these Terms as Withmo evolves and will provide advance notice in-app for material changes. Continued use after updated Terms take effect constitutes acceptance. Questions? Contact <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a>.</p>
+      </div>
+
+      <footer>Withmo (com.withmo.app) · <a href="./index.html">Home</a> · <a href="./privacy.html">Privacy Policy</a></footer>
+    </article>
   </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase();
+      const navLang = (navigator.language || 'zh').toLowerCase();
+      const initial = q === 'en' || q === 'zh' ? q : (navLang.startsWith('zh') ? 'zh' : 'en');
+      const backLink = document.getElementById('back-link');
+      function applyLang(lang) {
+        document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+        document.querySelectorAll('[data-lang-pane]').forEach(el => {
+          el.classList.toggle('is-active', el.getAttribute('data-lang-pane') === lang);
+        });
+        document.querySelectorAll('[data-set-lang]').forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+        });
+        if (backLink) {
+          backLink.textContent = lang === 'en' ? '← Back to Withmo Home' : '← 返回拾光首页';
+        }
+      }
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        btn.addEventListener('click', () => applyLang(btn.getAttribute('data-set-lang')));
+      });
+      applyLang(initial);
+    })();
+  </script>
 </body>
 </html>

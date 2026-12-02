@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>拾光（Withmo）隐私政策</title>
+  <title>拾光（Withmo）隐私政策 · Privacy Policy</title>
   <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="canonical" href="https://withmo.app/privacy" />
   <style>
     :root {
       --canvas: #FAF8F3;
@@ -22,23 +23,53 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
       background: var(--canvas);
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
     }
     main {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 28px 20px 72px;
+      padding: 24px 20px 76px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
     }
     .back-nav {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
+      min-height: 40px;
       font-size: 14px;
       color: var(--ink-secondary);
-      margin-bottom: 12px;
     }
     .back-nav:hover { color: var(--brand); text-decoration: none; }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
     .brand {
       font-size: 13px;
       letter-spacing: 3px;
@@ -105,86 +136,232 @@
       color: var(--ink-secondary);
       text-align: center;
     }
+    [data-lang-pane] { display: none; }
+    [data-lang-pane].is-active { display: block; }
+    @media (max-width: 600px) {
+      th, td { padding: 8px 6px; font-size: 13px; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <a class="back-nav" href="./index.html">← 返回拾光首页</a>
-    <div class="brand">拾光 · WITHMO</div>
-    <h1>隐私政策（内测版）</h1>
-    <div class="meta">
-      <div><strong>更新日期：</strong>2026 年 11 月 30 日</div>
-      <div><strong>适用范围：</strong>拾光（Withmo）Android / iOS 客户端及云端配套服务</div>
-      <div><strong>服务提供方：</strong>Withmo</div>
-      <div><strong>隐私与支持联系邮箱：</strong><a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a></div>
+    <div class="topbar">
+      <a class="back-nav" href="./index.html" id="back-link">← 返回拾光首页</a>
+      <div class="lang-switch" role="group" aria-label="Language / 语言切换">
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
     </div>
 
-    <div class="card">
-      <p>我们深知你在拾光里留下的每一句心情、每一张宠物或生活照片都属于私密记忆。我们坚持<strong>最小收集、明确告知、随时可导出、随时可彻底删除</strong>的原则。</p>
-    </div>
+    <!-- ==================== CHINESE ==================== -->
+    <article data-lang-pane="zh" class="is-active" lang="zh-CN">
+      <div class="brand">拾光 · WITHMO</div>
+      <h1>隐私政策</h1>
+      <div class="meta">
+        <div><strong>生效与更新日期：</strong>2026 年 12 月 2 日</div>
+        <div><strong>适用范围：</strong>拾光（Withmo，包名 <code>com.withmo.app</code>）Android / iOS 客户端、官网（<a href="https://withmo.app">withmo.app</a>）及云端配套服务</div>
+        <div><strong>服务提供方：</strong>Withmo</div>
+        <div><strong>隐私、数据权利与举报联系邮箱：</strong><a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a></div>
+      </div>
 
-    <div class="card">
-      <h2>一、我们收集哪些信息，以及为什么收集</h2>
-      <table>
-        <thead>
-          <tr><th>数据类别</th><th>收集方式与用途</th><th>是否必填</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>账号信息</strong></td>
-            <td>注册或登录时提供的邮箱与加密凭证，用于创建个人专属空间与跨设备同步记录。</td>
-            <td>必填</td>
-          </tr>
-          <tr>
-            <td><strong>生活瞬间记录</strong></td>
-            <td>你主动保存的文字、心情、打卡标签及瞬间照片，用于归档个人日历并在你点击生成回应时理解当下情绪。</td>
-            <td>仅主动记录时</td>
-          </tr>
-          <tr>
-            <td><strong>伙伴与个人形象照片</strong></td>
-            <td>你在「伙伴」或「我的形象」中主动上传的宠物照或个人参考照，仅用于保持生成插画的外观一致性。</td>
-            <td>可选</td>
-          </tr>
-          <tr>
-            <td><strong>屏幕使用时间大类摘要</strong></td>
-            <td>仅在你主动开启系统「使用情况访问权限」后生效。原始应用明细仅在设备本地按社交/阅读/工作等大类汇总，<strong>绝不读取任何聊天内容、网页或文字</strong>；仅在你允许参考时发送脱敏后的大类时长与熬夜摘要。</td>
-            <td>完全可选，默认关闭</td>
-          </tr>
-          <tr>
-            <td><strong>基础诊断信息</strong></td>
-            <td>客户端版本号、任务请求 ID、失败错误码，用于排查生图故障并保障失败自动退回次数。</td>
-            <td>服务必需</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <div class="card">
+        <p>我们深知你在拾光（Withmo）里留下的每一句心情、每一张宠物或生活照片都属于私密记忆。我们坚持<strong>最小收集、清晰告知、绝不出售数据、绝不用于公开模型训练、随时可导出、随时可彻底删除</strong>的原则。</p>
+      </div>
 
-    <div class="card">
-      <h2>二、数据存储位置与第三方 AI 服务说明</h2>
-      <ol>
-        <li><strong>云端存储位置：</strong>你的账号资料、瞬间记录、上传参考图及生成作品存储于托管在 <strong>Supabase 东京区域（ap-northeast-1）</strong> 的受访问控制数据库与私有存储桶中，采用严格的行级权限隔离（RLS），其他用户无法访问你的私人内容。</li>
-        <li><strong>第三方 AI 模型调用：</strong>当你主动点击生成伙伴回应（或主动开启「伙伴主动来信」）时，当次生成所需的文字上下文与参考图将通过加密 HTTPS 通道经由 <strong>Vercel AI Gateway</strong> 转发至合作视觉/文本模型服务商（当前包括 DeepSeek、Google Gemini、OpenAI 图像生成服务）完成构思与绘图。</li>
-        <li><strong>绝不用于公开模型训练：</strong>我们仅通过受商业 API 条款约束的服务端接口调用模型以交付你的当次作品，<strong>不会将你的日记文字、宠物/个人照片或生成插画用于公开 AI 模型训练，也不会出售或共享给广告商</strong>。</li>
-      </ol>
-    </div>
+      <div class="card">
+        <h2>一、我们收集哪些信息，以及为什么收集</h2>
+        <table>
+          <thead>
+            <tr><th>数据类别</th><th>收集方式与用途</th><th>是否必填</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>账号信息</strong></td>
+              <td>注册或登录时提供的邮箱与加密凭证，用于创建个人专属空间与跨设备同步记录。</td>
+              <td>必填</td>
+            </tr>
+            <tr>
+              <td><strong>生活瞬间记录</strong></td>
+              <td>你主动保存的文字、心情、打卡标签与瞬间照片，用于归档个人日历与图册，并在你点击生成回应时理解当下情绪。</td>
+              <td>仅主动记录时</td>
+            </tr>
+            <tr>
+              <td><strong>伙伴长期记忆摘要</strong></td>
+              <td>在你同意使用伙伴回应功能后，系统会从你记录的瞬间中提炼简短的生活线索摘要（如你养的宠物名字、正在忙的事），以便伙伴在后续回应里自然记住你。你可随时在 App「我的 → 伙伴记忆」中逐条查看、关闭或删除。</td>
+              <td>可随时管理/删除</td>
+            </tr>
+            <tr>
+              <td><strong>伙伴与个人形象照</strong></td>
+              <td>你在「伙伴」或「我的形象」中主动上传的宠物照、玩偶照或自设参考照，仅用于保持回应插画的外观一致性。</td>
+              <td>可选</td>
+            </tr>
+            <tr>
+              <td><strong>屏幕使用时间大类摘要</strong></td>
+              <td>仅在你主动开启系统「使用情况访问权限」后生效。原始应用明细仅在设备本地按社交/阅读/工作等大类汇总，<strong>绝不读取任何聊天内容、网页或文字</strong>；仅在你明确允许参考时发送脱敏后的大类时长与熬夜摘要。</td>
+              <td>完全可选，默认关闭</td>
+            </tr>
+            <tr>
+              <td><strong>购买凭证与诊断信息</strong></td>
+              <td>正式开放商店内购后的匿名应用内用户 ID、购买收据与剩余回应次数（由 Apple / Google 与 RevenueCat 核验，我们不接触你的银行卡号）；以及客户端版本号、任务请求 ID 与错误码，用于排查生图故障并保障失败自动退回次数。</td>
+              <td>服务与计费必需</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-    <div class="card">
-      <h2>三、你的控制权：随时关闭、导出与永久删除</h2>
-      <ul>
-        <li><strong>主动来信默认关闭：</strong>无论新老账号，伙伴主动来信均默认为「关闭」状态，仅在你明确开启后按你设定的节奏生成。</li>
-        <li><strong>权限随时可撤回：</strong>可随时在系统设置中关闭「使用情况访问权限」或相册权限，关闭后不影响继续手动记瞬间和生成回应。</li>
-        <li><strong>一键导出数据：</strong>在「我的 → 隐私与数据」中可随时导出生活记录、偏好设置及图片清单；每张生成图亦可直接保存原图至手机相册。</li>
-        <li><strong>一键永久删号：</strong>在「我的 → 隐私与数据」中二次确认即可<strong>立即永久删除账号</strong>，同步清除云端记录、上传的宠物/个人参考图、全部生成作品及本机缓存数据，删除后不可恢复。</li>
-      </ul>
-    </div>
+      <div class="card">
+        <h2>二、数据存储位置、跨境传输与第三方服务商</h2>
+        <ol>
+          <li><strong>云端存储与隔离：</strong>你的账号资料、瞬间记录、伙伴记忆摘要、上传参考图及生成作品通过 HTTPS 加密传输并存储于托管在 <strong>Supabase 东京区域（ap-northeast-1）</strong> 的受控数据库与私有对象存储桶中，采用严格的行级权限隔离（RLS），其他用户无法访问你的私人内容。</li>
+          <li><strong>第三方 AI 生成服务：</strong>当你主动点击生成伙伴回应（或主动开启「伙伴主动来信」）时，当次生成所需的文字上下文、相关记忆摘要与参考图将通过加密通道经由 <strong>Vercel AI Gateway</strong> 转发至合作商业模型服务商（当前包括 DeepSeek、Google Gemini、OpenAI 图像与文本接口）完成实时构思与绘图。</li>
+          <li><strong>商店内购核验（RevenueCat）：</strong>开放正式按次包购买后，我们将使用 <strong>RevenueCat</strong> 同步 Apple App Store / Google Play 的购买凭证与可用次数状态；RevenueCat 仅接收匿名化应用内用户 ID 与交易凭证，<strong>不会收到你的日记文字、记忆摘要或照片</strong>。</li>
+          <li><strong>绝不用于公开模型训练、绝不出售或共享给广告商（含 CCPA/CPRA 承诺）：</strong>我们仅通过受商业 API 数据保护条款约束的接口交付你的当次作品，<strong>不会将你的日记文字、宠物/个人照片、记忆摘要或生成画作用于公开 AI 模型训练</strong>；我们不接入第三方广告追踪 SDK，<strong>绝不出售（Sell）或向广告网络共享（Share）你的个人信息</strong>。</li>
+        </ol>
+      </div>
 
-    <div class="card">
-      <h2>四、未成年人保护与政策更新</h2>
-      <p>本产品面向成年人及在监护人同意下使用的用户；若你为未满 18 周岁未成年人，请在监护人阅读并同意本政策后使用。</p>
-      <p>若我们在内测结束或正式商业化上线前更新本政策，将在 App 内显著位置提前通知你。如有任何隐私问题或数据权利请求，请发送邮件至 <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a>。</p>
-    </div>
+      <div class="card">
+        <h2>三、数据留存周期与你的控制权（GDPR / CCPA / 应用商店合规）</h2>
+        <ul>
+          <li><strong>主动来信默认关闭：</strong>无论新老账号，伙伴主动来信均默认为「关闭」状态，仅在你明确开启后按你设定的节奏生成。</li>
+          <li><strong>随时管理伙伴记忆与权限：</strong>你可在 App 内随时查看/删除伙伴记下的单条记忆，也可随时在手机系统设置中撤回相册或屏幕使用时间权限。</li>
+          <li><strong>一键导出数据：</strong>在「我的 → 隐私与数据」中可随时导出生活记录、偏好设置及图片清单；每张生成画作均可直接保存原图至相册。</li>
+          <li><strong>一键永久删号与备份清理周期：</strong>在「我的 → 隐私与数据」中二次确认即可<strong>立即永久删除账号</strong>——主数据库与私有存储桶中的记录、记忆、参考图及全部生成作品将立即同步清除（不可恢复）；数据库加密灾难备份会在最长 <strong>30 天</strong>内自动轮转覆盖清除。</li>
+          <li><strong>欧盟 / 英国 / 加州等地区数据权利：</strong>你享有访问、更正、删除、导出可携带副本及撤回同意的权利；如无法登录 App，可直接发邮件至 <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a> 行使上述权利，我们会在法定周期内（通常 30 日内）完成核实与处理。</li>
+        </ul>
+      </div>
 
-    <footer>Withmo · 拾光（Withmo） · <a href="./index.html">返回首页</a> · <a href="./terms.html">查看服务条款</a></footer>
+      <div class="card">
+        <h2>四、儿童与未成年人保护（COPPA / GDPR）</h2>
+        <p><strong>本服务不面向 13 周岁以下儿童</strong>（若你所在司法管辖区——如欧盟/英国部分国家——规定更高的数字同意年龄，则以当地法定最低年龄为准）。我们不会明知而收集未达上述年龄儿童的个人信息。</p>
+        <p>如果你是家长或监护人，发现未满法定最低年龄的儿童向我们提供了个人信息，请立即发送邮件至 <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a>，我们将第一时间核实并彻底删除相关账号与全部数据。13 至 18 周岁未成年人请在监护人阅读并同意本政策后使用。</p>
+      </div>
+
+      <div class="card">
+        <h2>五、政策更新与联系我们</h2>
+        <p>随着产品演进或法律法规变化，我们可能会适时更新本隐私政策，并在本页顶部注明最新更新日期；如有重大变更，将在生效前通过 App 内显著提示或邮件通知你。</p>
+        <p>联系邮箱：<a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a> · 官网：<a href="https://withmo.app">https://withmo.app</a></p>
+      </div>
+
+      <footer>Withmo · 拾光（com.withmo.app） · <a href="./index.html">返回首页</a> · <a href="./terms.html">查看服务条款</a></footer>
+    </article>
+
+    <!-- ==================== ENGLISH ==================== -->
+    <article data-lang-pane="en" lang="en">
+      <div class="brand">WITHMO · 拾光</div>
+      <h1>Privacy Policy</h1>
+      <div class="meta">
+        <div><strong>Effective &amp; Last Updated:</strong> December 2, 2026</div>
+        <div><strong>Scope:</strong> Withmo (<code>com.withmo.app</code>) Android &amp; iOS mobile applications, website (<a href="https://withmo.app">withmo.app</a>), and cloud services</div>
+        <div><strong>Service Operator:</strong> Withmo</div>
+        <div><strong>Privacy, Data Rights &amp; Safety Contact:</strong> <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a></div>
+      </div>
+
+      <div class="card">
+        <p>Every note, mood, pet photo, and illustrated keepsake you create in Withmo is deeply personal. We operate under strict principles of <strong>data minimization, full transparency, zero ad tracking, zero public AI model training on your private entries, easy data export, and instant self-service account deletion</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h2>1. Information We Collect and Why</h2>
+        <table>
+          <thead>
+            <tr><th>Category</th><th>How It Is Collected &amp; Used</th><th>Required?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Account Credentials</strong></td>
+              <td>Email address and encrypted authentication credentials used to create your private workspace and sync entries across devices.</td>
+              <td>Required</td>
+            </tr>
+            <tr>
+              <td><strong>Moment Entries &amp; Photos</strong></td>
+              <td>Text notes, moods, check-in tags, and photos you voluntarily save, used to build your calendar/gallery and generate companion artwork when you request it.</td>
+              <td>User-initiated</td>
+            </tr>
+            <tr>
+              <td><strong>Companion Memory Summaries</strong></td>
+              <td>Short structured context notes distilled from your moments (e.g., your pet's name or ongoing life events) so your companion remembers context naturally over time. You can inspect, edit, or delete any memory item anytime in-app.</td>
+              <td>Controllable / Deletable</td>
+            </tr>
+            <tr>
+              <td><strong>Companion &amp; Portrait Reference Photos</strong></td>
+              <td>Optional pet, plush, or character reference photos you upload solely to keep visual identity consistent in generated illustrations.</td>
+              <td>Optional</td>
+            </tr>
+            <tr>
+              <td><strong>Aggregated Screen-Time Categories</strong></td>
+              <td>Only active if you explicitly grant OS Usage Access permission. Raw app usage stays on-device and is summarized into broad categories (e.g., reading, work, social). <strong>We never read chats, messages, keystrokes, or web pages.</strong></td>
+              <td>Optional, OFF by default</td>
+            </tr>
+            <tr>
+              <td><strong>Purchase Receipts &amp; Diagnostics</strong></td>
+              <td>For In-App Purchases, anonymized app user IDs, store receipts, and credit balances verified through Apple/Google and RevenueCat (we never see your payment card details); plus app version, job IDs, and error codes to troubleshoot generation failures and ensure automatic credit refunds on failed generations.</td>
+              <td>Service &amp; Billing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>2. Data Storage, International Transfers &amp; Third-Party Processors</h2>
+        <ol>
+          <li><strong>Cloud Storage &amp; Access Isolation:</strong> Your account data, moment entries, memory summaries, reference photos, and generated artwork are transmitted over encrypted HTTPS and stored on <strong>Supabase (Tokyo region, ap-northeast-1)</strong> in private storage buckets protected by strict Row-Level Security (RLS). Other users cannot view your private content.</li>
+          <li><strong>Third-Party AI Processing:</strong> When you trigger a companion response (or opt into proactive letters), the prompt context, relevant memory cues, and reference image for that request are transmitted securely via <strong>Vercel AI Gateway</strong> to commercial AI model providers (currently including DeepSeek, Google Gemini, and OpenAI text/image APIs) solely to generate your requested output.</li>
+          <li><strong>In-App Purchase Infrastructure (RevenueCat):</strong> When paid credit packs are enabled, <strong>RevenueCat</strong> processes anonymized app user identifiers and Apple App Store / Google Play purchase receipts to synchronize your credit balance. RevenueCat never receives your journal entries, memories, or photos.</li>
+          <li><strong>No Public AI Training &amp; No Sale/Sharing of Personal Data (CCPA/CPRA):</strong> We use commercial API tiers governed by data-protection terms and <strong>do not use your journal text, photos, memories, or generated artwork to train public AI models</strong>. We do not integrate third-party advertising SDKs, and we <strong>never sell or share your personal information</strong> for cross-context behavioral advertising.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>3. Data Retention &amp; Your Privacy Rights (GDPR / CCPA / Store Compliance)</h2>
+        <ul>
+          <li><strong>Proactive Letters OFF by Default:</strong> Proactive companion letters are disabled by default for all accounts and only activate if you explicitly opt in.</li>
+          <li><strong>Full Control Over Memory &amp; Permissions:</strong> Delete individual companion memory items anytime in-app, or revoke camera/photo/usage permissions in device settings without losing access to manual journaling.</li>
+          <li><strong>Self-Service Export:</strong> Export your moments, preferences, and artwork manifest anytime under <em>Profile → Privacy &amp; Data</em>.</li>
+          <li><strong>Instant Permanent Account Deletion &amp; Backup Retention:</strong> Under <em>Profile → Privacy &amp; Data</em>, you can permanently delete your account after confirmation. Production database records, memories, uploaded reference images, and generated artwork are deleted immediately (irreversible). Encrypted disaster-recovery backups roll off automatically within <strong>30 days</strong>.</li>
+          <li><strong>Regional Privacy Rights (EEA, UK, California &amp; Others):</strong> Depending on your jurisdiction, you have the right to access, correct, delete, port, or restrict processing of your personal data, and to withdraw consent at any time. Contact <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a> for assistance; we respond within statutory timelines (typically within 30 days).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>4. Children's Privacy (COPPA &amp; Global Age Minimums)</h2>
+        <p><strong>Withmo is not directed to children under the age of 13</strong> (or the higher minimum age of digital consent applicable in your country, such as up to 16 in certain EEA member states). We do not knowingly collect personal information from children below this threshold.</p>
+        <p>If you are a parent or guardian and believe a child under the applicable minimum age has provided personal information to us, please email <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a> and we will promptly verify and permanently delete the account and all associated data. Teens below the age of majority (18) must obtain parental or guardian consent.</p>
+      </div>
+
+      <div class="card">
+        <h2>5. Updates &amp; Contact</h2>
+        <p>We may update this Privacy Policy as Withmo evolves or legal requirements change. Material changes will be highlighted in-app or by email before taking effect.</p>
+        <p>Contact: <a href="mailto:gongyc18@gmail.com">gongyc18@gmail.com</a> · Website: <a href="https://withmo.app">https://withmo.app</a></p>
+      </div>
+
+      <footer>Withmo (com.withmo.app) · <a href="./index.html">Home</a> · <a href="./terms.html">Terms of Service</a></footer>
+    </article>
   </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase();
+      const navLang = (navigator.language || 'zh').toLowerCase();
+      const initial = q === 'en' || q === 'zh' ? q : (navLang.startsWith('zh') ? 'zh' : 'en');
+      const backLink = document.getElementById('back-link');
+      function applyLang(lang) {
+        document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+        document.querySelectorAll('[data-lang-pane]').forEach(el => {
+          el.classList.toggle('is-active', el.getAttribute('data-lang-pane') === lang);
+        });
+        document.querySelectorAll('[data-set-lang]').forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+        });
+        if (backLink) {
+          backLink.textContent = lang === 'en' ? '← Back to Withmo Home' : '← 返回拾光首页';
+        }
+      }
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        btn.addEventListener('click', () => applyLang(btn.getAttribute('data-set-lang')));
+      });
+      applyLang(initial);
+    })();
+  </script>
 </body>
 </html>
