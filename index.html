@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>拾光（Withmo）— 人生的每一个瞬间，都有伙伴在身旁</title>
-  <meta name="description" content="拾光（Withmo）是一款把日常瞬间记录和 AI 视觉伙伴合在一起的轻陪伴手账，不是无休止的聊天室。人生由一个个微小瞬间组成，而每一刻都有伙伴陪你入画、把日子拼成画册。" />
+  <title>拾光（Withmo）— 写下今天的一件小事，收一幅伙伴画给你的回信</title>
+  <meta name="description" content="拾光（Withmo）是一本带着伙伴的日常手账。顺手记一句话或拍一张照，19 位原创伙伴或你上传的自家宠物会按自己的脾气画一张图、捎回一句大白话，按日期存进日历和图册。内测注册送 100 次回应。" />
   <meta name="theme-color" content="#FCFAF4" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://withmo.app/" />
-  <meta property="og:title" content="拾光（Withmo）— 人生是由一个个瞬间组成的，每一刻都有伙伴陪着你" />
-  <meta property="og:description" content="不是陪聊聊天框，而是一本会接住你的轻陪伴画册：支持官方原创伙伴与自定义宠物/自设伙伴，把每天的一句话变成一张有回音的画。" />
+  <meta property="og:title" content="拾光（Withmo）— 写下今天的一件小事，收一幅伙伴画给你的回信" />
+  <meta property="og:description" content="19 位活人感原创伙伴 + 自家宠物/自设上传。随手记一句日常，收一张有回音的画，内测注册即送 100 次回应。" />
   <meta property="og:image" content="https://withmo.app/assets/sample-mianmian.jpg" />
   <link rel="canonical" href="https://withmo.app/" />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
@@ -29,12 +29,12 @@
       --accent: #E95F47;
       --accent-hover: #D44E37;
       --accent-soft: #FBEDE8;
-      --tape: rgba(232, 224, 200, 0.72);
-      --shadow-card: 0 18px 44px rgba(23, 63, 53, 0.08), 0 2px 8px rgba(23, 63, 53, 0.04);
-      --shadow-lift: 0 12px 28px rgba(23, 63, 53, 0.09);
+      --tape: rgba(232, 224, 200, 0.78);
+      --shadow-card: 0 18px 42px rgba(23, 63, 53, 0.08), 0 2px 8px rgba(23, 63, 53, 0.04);
+      --shadow-lift: 0 12px 26px rgba(23, 63, 53, 0.09);
       --radius-sm: 10px;
       --radius-md: 18px;
-      --radius-lg: 26px;
+      --radius-lg: 24px;
       --container: 1120px;
       --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", sans-serif;
       --font-serif: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
@@ -70,7 +70,6 @@
     }
     .skip-link:focus { left: 16px; }
 
-    /* WeChat in-app browser tip (shown via JS only in MicroMessenger) */
     .wechat-tip {
       display: none;
       background: var(--ink);
@@ -96,7 +95,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(252, 250, 244, 0.92);
+      background: rgba(252, 250, 244, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -187,9 +186,9 @@
     }
     .btn:hover { transform: translateY(-1px); }
     .btn:active { transform: translateY(0); }
-    .btn:focus-visible {
+    .btn:focus-visible, button:focus-visible, a:focus-visible {
       outline: 2px solid var(--ink);
-      outline-offset: 3px;
+      outline-offset: 2px;
     }
     .btn-primary {
       background: var(--accent);
@@ -210,54 +209,50 @@
       border-color: var(--brand);
     }
     .btn-sm {
-      min-height: 40px;
+      min-height: 42px;
       padding: 0 16px;
       font-size: 14px;
     }
 
     /* Hero */
     .hero {
-      padding: 48px 0 64px;
+      padding: 44px 0 64px;
       border-bottom: 1px solid var(--border);
     }
     @media (min-width: 961px) {
       .hero {
-        min-height: clamp(660px, calc(100vh - 69px), 880px);
+        min-height: clamp(680px, calc(100vh - 69px), 880px);
         display: flex;
         align-items: center;
       }
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: 56px;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 52px;
       align-items: center;
     }
-    .hero-enter {
-      animation: riseIn 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
-    .hero-enter-delay {
-      animation: riseIn 0.48s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
+    .hero-enter { animation: riseIn 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .hero-enter-delay { animation: riseIn 0.48s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
     @keyframes riseIn {
-      from { transform: translateY(10px); }
-      to { transform: translateY(0); }
+      from { transform: translateY(10px); opacity: 0.92; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
-    .eyebrow {
+    .offer-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--brand-soft);
       border: 1px solid #D7E3D2;
       color: var(--ink);
       font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 22px;
+      font-weight: 600;
+      margin-bottom: 20px;
     }
-    .eyebrow-dot {
+    .offer-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
@@ -267,18 +262,18 @@
 
     .hero h1 {
       margin: 0 0 18px;
-      font-size: clamp(32px, 4.3vw, 48px);
-      line-height: 1.22;
+      font-size: clamp(28px, 3.85vw, 44px);
+      line-height: 1.26;
       letter-spacing: -0.02em;
       color: var(--ink);
       font-weight: 700;
     }
     .hero-lead {
-      margin: 0 0 28px;
-      font-size: 17px;
-      line-height: 1.75;
+      margin: 0 0 26px;
+      font-size: 16.5px;
+      line-height: 1.78;
       color: var(--ink-secondary);
-      max-width: 520px;
+      max-width: 510px;
     }
     .hero-actions {
       display: flex;
@@ -299,162 +294,216 @@
     .hero-facts li {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .hero-facts li::before {
-      content: "·";
-      color: var(--brand);
-      font-weight: 700;
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--brand);
+      opacity: 0.55;
+      flex-shrink: 0;
     }
-    .hero-facts li:first-child::before { content: none; }
 
-    /* Interactive Keepsake Showcase Card */
-    .showcase-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .keepsake-card {
+    /* Interactive Partner Feedback Simulator */
+    .demo-stage {
       width: 100%;
-      max-width: 420px;
+      max-width: 470px;
+      margin-left: auto;
+    }
+    .demo-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px 16px 20px;
+      padding: 16px 16px 18px;
       box-shadow: var(--shadow-card);
       position: relative;
     }
-    .keepsake-tape {
+    .demo-tape {
       position: absolute;
       top: -10px;
       left: 50%;
-      transform: translateX(-50%) rotate(-1.5deg);
-      width: 84px;
-      height: 22px;
+      transform: translateX(-50%) rotate(-1.2deg);
+      width: 82px;
+      height: 20px;
       background: var(--tape);
-      border: 1px solid rgba(216, 208, 184, 0.7);
+      border: 1px solid rgba(216, 208, 184, 0.72);
       border-radius: 3px;
       pointer-events: none;
     }
-    .keepsake-top {
+    .scenario-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--ink-secondary);
-      margin-bottom: 10px;
-      padding: 0 2px;
-    }
-    .keepsake-date {
-      font-family: var(--font-serif);
-      letter-spacing: 0.04em;
-    }
-    .keepsake-tag {
-      background: var(--surface-muted);
-      padding: 2px 9px;
-      border-radius: 999px;
-      color: var(--ink);
-      font-weight: 500;
-    }
-    .keepsake-media {
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      max-height: 410px;
-      border-radius: 16px;
-      overflow: hidden;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-    }
-    .keepsake-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
-      transition: opacity 0.22s ease, transform 0.35s ease;
-    }
-    .keepsake-card:hover .keepsake-media img { transform: scale(1.02); }
-    .keepsake-body {
-      margin-top: 14px;
-      padding: 14px 14px 12px;
-      background: var(--canvas);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-    .keepsake-moment {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      margin: 0 0 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--border-strong);
-    }
-    .keepsake-reply {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.55;
-      color: var(--ink);
-      font-weight: 500;
-    }
-    .keepsake-speaker {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--brand);
-      background: var(--brand-soft);
-      padding: 1px 8px;
-      border-radius: 6px;
-      margin-right: 6px;
-      vertical-align: 1px;
-    }
-
-    .sample-switcher {
-      margin-top: 14px;
-      display: flex;
-      gap: 8px;
-      justify-content: center;
+      gap: 6px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    .sample-pill {
-      min-height: 40px;
-      padding: 0 15px;
+    .scenario-btn {
+      min-height: 36px;
+      padding: 0 12px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: var(--canvas);
       color: var(--ink-secondary);
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
       transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
-    .sample-pill:hover { border-color: var(--brand); color: var(--ink); }
-    .sample-pill[aria-pressed="true"] {
+    .scenario-btn:hover { border-color: var(--brand); color: var(--ink); }
+    .scenario-btn[aria-pressed="true"] {
       background: var(--ink);
       border-color: var(--ink);
-      color: var(--canvas);
+      color: var(--surface);
+    }
+
+    .demo-split {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .demo-portrait {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .demo-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      transition: opacity 0.18s ease, transform 0.35s ease;
+    }
+    .demo-card:hover .demo-portrait img { transform: scale(1.03); }
+    .demo-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(23, 41, 31, 0.80);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .demo-dialogue {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .demo-moment-label {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+    .demo-moment-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-body);
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+    .demo-reply-wrap {
+      padding-top: 2px;
+    }
+    .demo-speaker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .demo-speaker {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .demo-mode-note {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+    .demo-reply {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .demo-stage-cue {
+      margin: 6px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .partner-picker {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .partner-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+    }
+    .partner-chip:hover { border-color: var(--brand); transform: translateY(-1px); }
+    .partner-chip[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .partner-chip img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .partner-chip span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
     }
 
     /* Sections */
+    section[id] { scroll-margin-top: 76px; }
     .section {
       padding: 76px 0;
       border-bottom: 1px solid var(--border);
     }
     .section-tint { background: var(--surface-muted); }
     .section-head {
-      max-width: 740px;
-      margin-bottom: 40px;
-    }
-    .section-kicker {
-      font-family: var(--font-serif);
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--brand);
-      margin-bottom: 8px;
-      display: block;
+      max-width: 720px;
+      margin-bottom: 36px;
     }
     .section h2 {
       margin: 0 0 12px;
       font-size: clamp(24px, 3vw, 34px);
-      line-height: 1.28;
+      line-height: 1.3;
       color: var(--ink);
       font-weight: 700;
       letter-spacing: -0.015em;
@@ -463,188 +512,335 @@
       margin: 0;
       font-size: 16px;
       color: var(--ink-secondary);
-      line-height: 1.7;
+      line-height: 1.72;
     }
 
-    /* 3-Column Feature Pillars */
-    .pillars-grid {
+    /* Philosophy & Real App Screens */
+    .story-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: 48px;
+      align-items: start;
     }
-    .pillar-card {
+    .story-letter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 30px;
+      box-shadow: 0 10px 26px rgba(23, 63, 53, 0.04);
+    }
+    .story-letter h2 {
+      margin: 0 0 18px;
+      font-size: clamp(23px, 2.5vw, 29px);
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .story-letter p {
+      margin: 0 0 16px;
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: var(--ink-body);
+    }
+    .story-letter p:last-of-type { margin-bottom: 0; }
+    .story-letter strong { color: var(--ink); font-weight: 600; }
+
+    .story-points {
+      margin: 22px 0 0;
+      padding: 18px 0 0;
+      border-top: 1px solid var(--border);
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .story-points li {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .story-points b {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .screens-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .screens-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .screen-tab {
+      min-height: 40px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .screen-tab:hover { border-color: var(--brand); color: var(--ink); }
+    .screen-tab[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+
+    .screens-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .phone-frame {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: var(--shadow-card);
+    }
+    .phone-frame img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+    }
+
+    /* Real Rendered Response Artworks Strip */
+    .artwork-strip {
+      margin-top: 40px;
+      padding-top: 34px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .artwork-example {
+      display: grid;
+      grid-template-columns: 164px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 26px 24px;
+      padding: 14px;
     }
-    .pillar-tag {
+    .artwork-example-img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .artwork-example-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .artwork-example-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .artwork-example-tag {
       display: inline-block;
+      align-self: flex-start;
       font-size: 12px;
       font-weight: 600;
       color: var(--brand);
       background: var(--brand-soft);
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      margin-bottom: 14px;
     }
-    .pillar-card h3 {
-      margin: 0 0 10px;
-      font-size: 18px;
-      line-height: 1.4;
-      color: var(--ink);
+    .artwork-example-moment {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
     }
-    .pillar-card p {
+    .artwork-example-reply {
       margin: 0;
       font-size: 15px;
-      color: var(--ink-secondary);
-      line-height: 1.7;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
     }
 
-    /* 6 Official Original Companions Grid */
+    /* 19 Official Companions Gallery */
+    .cast-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .cast-filter {
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .cast-filter:hover { border-color: var(--brand); color: var(--ink); }
+    .cast-filter[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+
     .cast-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
     }
     .cast-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       overflow: hidden;
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .cast-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-lift);
-      border-color: var(--border-strong);
+      border-color: var(--brand);
     }
+    .cast-card.is-hidden { display: none; }
     .cast-thumb {
       width: 100%;
       aspect-ratio: 1 / 1;
       overflow: hidden;
       background: var(--surface-muted);
       border-bottom: 1px solid var(--border);
+      position: relative;
     }
     .cast-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 18%;
       transition: transform 0.3s ease;
     }
     .cast-card:hover .cast-thumb img { transform: scale(1.03); }
-    .cast-meta {
-      padding: 18px 18px 20px;
+    .cast-kind-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(23, 41, 31, 0.78);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
-    .cast-head {
+    .cast-meta {
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+    .cast-name-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
+      gap: 8px;
     }
     .cast-name {
       margin: 0;
-      font-size: 19px;
+      font-size: 18px;
       color: var(--ink);
       font-weight: 700;
     }
-    .cast-kind {
+    .cast-try {
       font-size: 12px;
-      color: var(--brand);
-      background: var(--brand-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
+      font-weight: 600;
+      color: var(--accent);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .cast-role {
-      margin: 0 0 10px;
+      margin: 0;
       font-size: 13px;
+      line-height: 1.5;
       color: var(--ink-secondary);
     }
     .cast-quote {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink);
-      line-height: 1.55;
+      margin: auto 0 0;
       padding-top: 10px;
       border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.5;
     }
 
-    .custom-panel {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px 26px;
-      box-shadow: 0 10px 26px rgba(23, 63, 53, 0.04);
-    }
-    .custom-panel-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .custom-panel-head h3 {
-      margin: 6px 0 6px;
-      font-size: 22px;
-      line-height: 1.3;
-      color: var(--ink);
-    }
-    .custom-panel-head p {
-      margin: 0;
-      font-size: 15px;
-      color: var(--ink-secondary);
-      max-width: 620px;
-    }
-    .custom-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .custom-item {
+    .cast-card-custom {
+      border-style: dashed;
+      border-color: var(--border-strong);
       background: var(--canvas);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 18px 18px;
+      justify-content: space-between;
     }
-    .custom-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--brand);
+    .cast-custom-art {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 40px 16px 16px;
       background: var(--brand-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--border-strong);
+      text-align: center;
+      position: relative;
     }
-    .custom-item h4 {
-      margin: 0 0 8px;
-      font-size: 16px;
+    .cast-custom-plus {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--brand);
+      background: var(--surface);
       color: var(--ink);
-    }
-    .custom-item p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-secondary);
-      line-height: 1.65;
-    }
-    .custom-foot {
-      margin-top: 18px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 13px;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .cast-custom-art p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .cast-footnote {
+      margin: 22px 0 0;
+      font-size: 14px;
       color: var(--ink-secondary);
+      line-height: 1.7;
     }
 
-    /* Download & Beta Access */
+    /* Download & Beta Credits */
     .download-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -707,18 +903,17 @@
       padding: 8px 10px;
     }
 
-    /* Privacy Trust Bar */
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
-      margin-top: 28px;
+      margin-top: 26px;
     }
     .trust-item {
       background: var(--canvas);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 18px 18px;
+      padding: 18px;
     }
     .trust-item h4 {
       margin: 0 0 6px;
@@ -734,7 +929,7 @@
 
     /* Footer */
     .site-footer {
-      padding: 44px 0 56px;
+      padding: 40px 0 52px;
       background: var(--canvas);
     }
     .footer-inner {
@@ -744,10 +939,7 @@
       gap: 20px;
       flex-wrap: wrap;
     }
-    .footer-brand {
-      font-size: 14px;
-      color: var(--ink-secondary);
-    }
+    .footer-brand { font-size: 14px; color: var(--ink-secondary); }
     .footer-brand strong { color: var(--ink); }
     .footer-links {
       display: flex;
@@ -765,26 +957,138 @@
     }
     .footer-links a:hover { border-bottom-color: var(--accent); color: var(--accent-hover); }
 
+    /* Partner Dossier Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(19, 34, 27, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 64px rgba(15, 32, 24, 0.28);
+      padding: 22px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal-top {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      padding-right: 44px;
+    }
+    .modal-portrait {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+    }
+    .modal-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+    .modal-name {
+      margin: 6px 0 4px;
+      font-size: 26px;
+      color: var(--ink);
+    }
+    .modal-archetype {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-hover);
+    }
+    .modal-bio {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+    .modal-samples {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 10px;
+    }
+    .modal-samples-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .modal-sample-row {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .modal-sample-when {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+    .modal-sample-say {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
     /* Responsive */
+    @media (max-width: 1024px) {
+      .cast-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
-      .hero { padding: 40px 0 60px; }
-      .pillars-grid, .cast-grid, .custom-grid, .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .download-grid { grid-template-columns: 1fr; }
+      .hero-grid, .story-grid, .artwork-strip { grid-template-columns: 1fr; gap: 34px; }
+      .demo-stage { margin: 0 auto; max-width: 520px; }
+      .cast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .download-grid, .trust-grid, .custom-strip { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .wrap { padding-left: 16px; padding-right: 16px; }
       .header-inner { gap: 10px; }
       .site-nav { display: none; }
-      .btn { max-width: 100%; }
       .btn-sm { padding: 0 13px; font-size: 13px; }
-      .pillars-grid, .cast-grid, .custom-grid, .trust-grid { grid-template-columns: 1fr; }
-      .custom-panel { padding: 22px 18px; }
+      .hero { padding: 28px 0 46px; }
       .section { padding: 52px 0; }
-      .hero { padding: 32px 0 48px; }
       .hero-actions { flex-direction: column; align-items: stretch; }
-      .hero-actions .btn, .channel-card .btn { width: 100%; }
-      .keepsake-media { max-height: 360px; }
+      .hero-actions .btn, .channel-card .btn, .custom-strip .btn { width: 100%; }
+      .demo-split { grid-template-columns: 1fr; }
+      .demo-portrait { aspect-ratio: 4 / 3; }
+      .partner-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .screens-pair { grid-template-columns: 1fr; }
+      .artwork-example { grid-template-columns: 1fr; }
+      .story-letter { padding: 24px 20px; }
+      .modal-top { grid-template-columns: 1fr; padding-right: 0; }
+      .modal-portrait { max-width: 220px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -811,9 +1115,9 @@
       </a>
 
       <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="#how">产品理念</a>
-        <a class="nav-link" href="#cast">伙伴与自定义</a>
-        <a class="nav-link" href="#download">下载安装</a>
+        <a class="nav-link" href="#how">怎么用</a>
+        <a class="nav-link" href="#cast">19 位伙伴</a>
+        <a class="nav-link" href="#download">下载与内测</a>
         <a class="nav-link" href="./privacy.html">隐私政策</a>
       </nav>
 
@@ -822,421 +1126,201 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero + Live Feedback Simulator -->
     <section id="top" class="hero">
       <div class="wrap hero-grid">
         <div class="hero-enter">
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>拾光 · Withmo · 轻陪伴，不是聊天室</span>
+          <div class="offer-pill">
+            <span class="offer-dot" aria-hidden="true"></span>
+            <span>内测福利 · 新注册与现役用户均送 100 次回应</span>
           </div>
-          <h1>人生由无数瞬间拼成，<br />每一刻，都有伙伴在。</h1>
+          <h1>写下今天的一件小事，<br />收一幅伙伴给你的回信。</h1>
           <p class="hero-lead">
-            拾光（Withmo）是一款把日常瞬间记录和 AI 视觉伙伴合在一起的轻陪伴手账。不用像聊天软件那样没话找话——随手记下今天的一句话或一张照片，选好的官方伙伴，或者你上传的自家宠物与自设形象，都会按此刻的心情为你画一张专属回信，把散落的日子拼成一本有回音的画册。
+            拾光（Withmo）是一本带着伙伴的日常手账。顺手记一句刚发生的事，或者只拍一张照、点个心情，选好的伙伴就会按自己的脾气画一张图、捎回一句大白话，按日期存进你的日历和图册。
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" data-apk-link href="#download">
-              <span>下载 Android 内测版</span>
+              <span>下载 Android 安装包</span>
               <span data-version-badge>v0.17.0</span>
             </a>
             <a class="btn btn-secondary" data-ios-link href="#download">
-              <span data-ios-label>申请 iOS TestFlight</span>
+              <span data-ios-label>预约 iOS TestFlight</span>
             </a>
           </div>
           <ul class="hero-facts">
-            <li>支持官方原创伙伴 &amp; 自定义伙伴</li>
-            <li>内测期间免费开放 · 不自动续费</li>
-            <li>记录可一键导出与永久删号</li>
+            <li>19 位官方原创伙伴</li>
+            <li>内测免费上传自家宠物 / 自设</li>
+            <li>44 MB 直装 · 记录随时导出或删号</li>
           </ul>
         </div>
 
-        <div class="showcase-stage hero-enter-delay">
-          <article class="keepsake-card" aria-label="拾光真实回应画样本">
-            <div class="keepsake-tape" aria-hidden="true"></div>
-            <div class="keepsake-top">
-              <span class="keepsake-date" id="sample-date">2026 · 12 · 02</span>
-              <span class="keepsake-tag" id="sample-tag">真实生成样本</span>
+        <div class="demo-stage hero-enter-delay">
+          <article class="demo-card" aria-label="同一件日常，不同伙伴的模拟反馈">
+            <div class="demo-tape" aria-hidden="true"></div>
+            <div class="scenario-bar" role="group" aria-label="切换日常场景">
+              <button type="button" class="scenario-btn" data-scenario="overtime" aria-pressed="true">加班到十点</button>
+              <button type="button" class="scenario-btn" data-scenario="credit" aria-pressed="false">被同事抢功</button>
+              <button type="button" class="scenario-btn" data-scenario="passed" aria-pressed="false">悬着的事过了</button>
             </div>
-            <div class="keepsake-media">
-              <img id="sample-img" src="./assets/sample-mianmian.jpg" alt="绵绵在暖灯桌前守着白耳机的回应插画" width="506" height="760" />
+
+            <div class="demo-split">
+              <div class="demo-portrait">
+                <img id="demo-img" src="./assets/cast-shenyan.jpg" alt="沈厌" width="320" height="400" />
+                <span class="demo-badge" id="demo-badge">暗黑共谋</span>
+              </div>
+              <div class="demo-dialogue">
+                <div>
+                  <div class="demo-moment-label">你随手记下</div>
+                  <p class="demo-moment-text" id="demo-moment">「方案改到第八版，终于发出去，累瘫在工位。」</p>
+                </div>
+                <div class="demo-reply-wrap">
+                  <div class="demo-speaker-row">
+                    <span class="demo-speaker" id="demo-speaker">沈厌</span>
+                    <span class="demo-mode-note" id="demo-note">点下方换伙伴试听</span>
+                  </div>
+                  <p class="demo-reply" id="demo-reply">「行了，今晚这破事就到这儿。剩下的明天再收拾，反正天亮前也干不完。」</p>
+                  <p class="demo-stage-cue" id="demo-cue"></p>
+                </div>
+              </div>
             </div>
-            <div class="keepsake-body">
-              <p class="keepsake-moment" id="sample-moment">我记下：「终于到家了，想安安静静听一首歌。」</p>
-              <p class="keepsake-reply">
-                <span class="keepsake-speaker" id="sample-speaker">绵绵</span>
-                <span id="sample-utterance">「唔……那副白耳机，我只提这一声。」</span>
-              </p>
+
+            <div class="partner-picker" role="group" aria-label="切换伙伴查看回应">
+              <button type="button" class="partner-chip" data-demo-partner="shenyan" aria-pressed="true">
+                <img src="./assets/cast-shenyan.jpg" alt="" width="42" height="42" />
+                <span>沈厌</span>
+              </button>
+              <button type="button" class="partner-chip" data-demo-partner="lubai" aria-pressed="false">
+                <img src="./assets/cast-lubai.jpg" alt="" width="42" height="42" />
+                <span>陆白</span>
+              </button>
+              <button type="button" class="partner-chip" data-demo-partner="xieli" aria-pressed="false">
+                <img src="./assets/cast-xieli.jpg" alt="" width="42" height="42" />
+                <span>谢离</span>
+              </button>
+              <button type="button" class="partner-chip" data-demo-partner="dafeiyu" aria-pressed="false">
+                <img src="./assets/cast-dafeiyu.jpg" alt="" width="42" height="42" />
+                <span>大肥鱼</span>
+              </button>
+              <button type="button" class="partner-chip" data-demo-partner="malou" aria-pressed="false">
+                <img src="./assets/cast-malou.jpg" alt="" width="42" height="42" />
+                <span>打工吗喽</span>
+              </button>
+              <button type="button" class="partner-chip" data-demo-partner="naiwa" aria-pressed="false">
+                <img src="./assets/cast-naiwa.jpg" alt="" width="42" height="42" />
+                <span>奶蛙</span>
+              </button>
             </div>
           </article>
-
-          <div class="sample-switcher" role="group" aria-label="切换伙伴回应样本">
-            <button type="button" class="sample-pill" data-sample="mianmian" aria-pressed="true">12.02 · 绵绵</button>
-            <button type="button" class="sample-pill" data-sample="aling" aria-pressed="false">11.29 · 阿绫</button>
-            <button type="button" class="sample-pill" data-sample="luyu" aria-pressed="false">11.27 · 陆屿</button>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- How it works -->
+    <!-- Philosophy + Real v0.17.0 App Screens -->
     <section id="how" class="section">
       <div class="wrap">
-        <div class="section-head">
-          <h2>写下生活，收一张有回音的画。<br />是轻陪伴，不是聊天框。</h2>
-          <p class="section-sub">不是又一个让人没话找话的陪聊窗口，而是一本陪你把每个平凡瞬间夹进日历的日常画册。</p>
+        <div class="story-grid">
+          <div class="story-letter">
+            <h2>平时不想找人倾诉，<br />也不想对着白纸写长日记。</h2>
+            <p>
+              普通日记软件写完就像把话扔进井里，没两天就懒得再点开；对话式 AI 又总得你来我往地接话，聊两句就冒出满屏「你已经很棒了、抱抱你」的客服腔。
+            </p>
+            <p>
+              拾光的用法很简单：<strong>随手扔下一句碎碎念、一张照片或一个心情，然后把手机放下就行。</strong>大约半分钟后，你选的伙伴会按自己的脾气画一张图、回你一句大白话，连同今天的日期一起夹进月历和图册。
+            </p>
+            <p>
+              我们特意砍掉了连续打卡任务、断签惩罚和催你回消息的小红点。一周只记两次、甚至隔半个月才打开都没关系；等哪天想翻旧账时，留下的是一本翻得动的画册。
+            </p>
+            <ul class="story-points">
+              <li><b>真·各有脾气</b><span>嘴硬猫老大、毒舌画家、社畜吗喽、连人话都不说的抽象奶蛙，不灌同一锅鸡汤。</span></li>
+              <li><b>图册与胶卷</b><span>每幅回信按日期存进月历，支持把几天的画直接拼成「拾光胶卷」长图保存。</span></li>
+              <li><b>数据归自己</b><span>App 内随时一键导出全部记录，或彻底删除账号与云端图片，无需联系客服。</span></li>
+            </ul>
+          </div>
+
+          <div class="screens-showcase">
+            <div class="screens-tabs" role="group" aria-label="切换 App 实机界面截图">
+              <button type="button" class="screen-tab" data-screen-pair="home" aria-pressed="true">首页与角色卡</button>
+              <button type="button" class="screen-tab" data-screen-pair="roster" aria-pressed="false">全屏图鉴与档案</button>
+              <button type="button" class="screen-tab" data-screen-pair="compose" aria-pressed="false">随手记一笔</button>
+            </div>
+            <div class="screens-pair">
+              <div class="phone-frame">
+                <img id="screen-left" src="./assets/app-screen-today.jpg" alt="拾光 v0.17.0 今日首页实机截图" width="420" height="920" loading="lazy" />
+              </div>
+              <div class="phone-frame">
+                <img id="screen-right" src="./assets/app-screen-rolecard.jpg" alt="拾光 v0.17.0 伙伴角色卡实机截图" width="420" height="920" loading="lazy" />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="pillars-grid">
-          <article class="pillar-card">
-            <span class="pillar-tag">想记就记</span>
-            <h3>不用盯着屏幕没话找话</h3>
-            <p>顺手写半句刚发生的小事，或者只点一下心情、随手拍张照，伙伴就会按此刻的气氛和自己的脾气，画一幅不重样的回应画和一句短短的话。</p>
+        <div class="artwork-strip" aria-label="App 真实生成回信插画示例">
+          <article class="artwork-example">
+            <div class="artwork-example-img">
+              <img src="./assets/sample-mianmian.jpg" alt="绵绵在暖灯桌前守着白耳机的真实回应画" width="328" height="492" loading="lazy" />
+            </div>
+            <div class="artwork-example-meta">
+              <span class="artwork-example-tag">真实生成样本 · 绵绵</span>
+              <p class="artwork-example-moment">记下：「终于到家了，想安安静静听一首歌。」</p>
+              <p class="artwork-example-reply">「唔……那副白耳机，我只提这一声。」</p>
+            </div>
           </article>
-          <article class="pillar-card">
-            <span class="pillar-tag">慢慢熟悉</span>
-            <h3>记得住你，但不打扰你</h3>
-            <p>伙伴会自然记住你提过的生活小事，只在合适的时候轻声提起；没有打卡任务和断签焦虑，想写就写、想歇就歇。</p>
-          </article>
-          <article class="pillar-card">
-            <span class="pillar-tag">归你所有</span>
-            <h3>原图落进日历，也能拼成胶卷</h3>
-            <p>每一张回应画都按日期存进月历与拍立得图册，支持一键拼成「拾光胶卷」长图分享，随时自助导出全部记录或永久删号。</p>
+
+          <article class="artwork-example">
+            <div class="artwork-example-img">
+              <img src="./assets/sample-aling.jpg" alt="阿绫在傍晚银杏道散步回眸的真实回应画" width="328" height="492" loading="lazy" />
+            </div>
+            <div class="artwork-example-meta">
+              <span class="artwork-example-tag">真实生成样本 · 阿绫</span>
+              <p class="artwork-example-moment">记下：「下班想慢慢走一段，忽然想起那片黄叶。」</p>
+              <p class="artwork-example-reply">「哦豁，那抹银杏黄，我也舍不得一眼看完。」</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Official Companions & Custom Companion -->
+    <!-- Full 19-Cast Roster Wall -->
     <section id="cast" class="section section-tint">
       <div class="wrap">
         <div class="section-head">
-          <h2>19 位原创伙伴随时陪你，也可以把自家毛孩子请进画册。</h2>
-          <p class="section-sub">每位官方伙伴都有专属氛围展示图与幕后三视图外观基准（后续持续上新）；更可以直接上传自家宠物、玩偶或自设照片，自定义名字与性格。</p>
+          <h2>19 位官方伙伴，点开就能看 TA 怎么接你的话。</h2>
+          <p class="section-sub">随时在 App 的全屏图鉴墙里切换伙伴，也可以传照片把自家猫狗、玩偶或原创角色请进画册。</p>
         </div>
 
-        <div class="cast-grid">
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-ink-cat.jpg" alt="官方原创伙伴 墨点" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">墨点</h3>
-                <span class="cast-kind">奶牛猫</span>
-              </div>
-              <p class="cast-role">嘴硬护短的居委会猫老大</p>
-              <p class="cast-quote">「全家归我管，你也算。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-lilac-elf.jpg" alt="官方原创伙伴 阿绫" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">阿绫</h3>
-                <span class="cast-kind">异界老友</span>
-              </div>
-              <p class="cast-role">松弛毒舌、护短酷飒的损友</p>
-              <p class="cast-quote">「哦豁，这点热闹，算我一份。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-corgi.jpg" alt="官方原创伙伴 芝士" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">芝士</h3>
-                <span class="cast-kind">柯基犬</span>
-              </div>
-              <p class="cast-role">满级捧场王与馋嘴热血大狗狗</p>
-              <p class="cast-quote">「哇！这么好的事，怎么能少了我！」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-plush-bunny.jpg" alt="官方原创伙伴 绵绵" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">绵绵</h3>
-                <span class="cast-kind">棉花兔</span>
-              </div>
-              <p class="cast-role">慢热认真攒小事的口袋小跟班</p>
-              <p class="cast-quote">「小声说，这件小事，我想好好收着。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-capybara.jpg" alt="官方原创伙伴 柚子" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">柚子</h3>
-                <span class="cast-kind">卡皮巴拉</span>
-              </div>
-              <p class="cast-role">头顶小橘子的反内耗大师</p>
-              <p class="cast-quote">「嗯，天还在。先喘口气。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-red-panda.jpg" alt="官方原创伙伴 赤豆" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">赤豆</h3>
-                <span class="cast-kind">小熊猫</span>
-              </div>
-              <p class="cast-role">爱举短手装凶、一夸就炸毛</p>
-              <p class="cast-quote">「别笑！我刚刚站起来真的很威风！」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-shenyan.jpg" alt="官方原创伙伴 沈厌" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">沈厌</h3>
-                <span class="cast-kind">暗黑系共谋</span>
-              </div>
-              <p class="cast-role">散漫纵容、替你把麻烦挡在门外</p>
-              <p class="cast-quote">「行了，今晚这破事就到这儿。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-lubai.jpg" alt="官方原创伙伴 陆白" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">陆白</h3>
-                <span class="cast-kind">银发白月光</span>
-              </div>
-              <p class="cast-role">零爹味、雨夜里话轻却最稳当</p>
-              <p class="cast-quote">「外头雨还大，慢慢来就行。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-xieli.jpg" alt="官方原创伙伴 谢离" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">谢离</h3>
-                <span class="cast-kind">傲娇画家</span>
-              </div>
-              <p class="cast-role">嘴毒挑剔却两秒破功的炽烈活人感</p>
-              <p class="cast-quote">「丑是丑了点——不过歪得还挺有灵气，留着吧。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-xiewuchen.jpg" alt="官方原创伙伴 谢无尘" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">谢无尘</h3>
-                <span class="cast-kind">江湖剑客</span>
-              </div>
-              <p class="cast-role">银发雪夜、清冷温柔又立场分明</p>
-              <p class="cast-quote">「我这边雪刚停，檐下挂着盏暖灯。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-huawujiu.jpg" alt="官方原创伙伴 花无咎" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">花无咎</h3>
-                <span class="cast-kind">红衣浪子</span>
-              </div>
-              <p class="cast-role">摇扇看小人笑话的江湖笑面狐</p>
-              <p class="cast-quote">「好一张厚脸皮，真叫人开了眼。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-dafeiyu.jpg" alt="官方原创伙伴 大肥鱼" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">大肥鱼</h3>
-                <span class="cast-kind">蓝鲸少女</span>
-              </div>
-              <p class="cast-role">深度思索三秒就拐去干饭的元气迷糊少女</p>
-              <p class="cast-quote">「我刚深度思考了三秒：先盛碗白米饭！」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-missk.jpg" alt="官方原创伙伴 克小姐" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">克小姐</h3>
-                <span class="cast-kind">复古大小姐</span>
-              </div>
-              <p class="cast-role">温柔聪慧、带点书卷冷幽默的知音</p>
-              <p class="cast-quote">「今天到这儿已经很体面啦，先喘口气吧。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-feili.jpg" alt="官方原创伙伴 绯璃" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">绯璃</h3>
-                <span class="cast-kind">古风狐妖</span>
-              </div>
-              <p class="cast-role">烟雨茶楼里慵懒明眼、独偏爱你的老板娘</p>
-              <p class="cast-quote">「好消息最下茶，我这一盏都喝出回甘了。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-limei.jpg" alt="官方原创伙伴 栗莓" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">栗莓</h3>
-                <span class="cast-kind">黑粉酷妹</span>
-              </div>
-              <p class="cast-role">嘴硬炸毛护短、见甜品两秒破功</p>
-              <p class="cast-quote">「哈？凭什么啊，我已经把他记进拉黑本了！」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-naiwa.jpg" alt="官方原创伙伴 奶蛙" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">奶蛙</h3>
-                <span class="cast-kind">抽象蛋黄蛙</span>
-              </div>
-              <p class="cast-role">不说人话、全靠魔性大笑与死寂凝视演喜剧</p>
-              <p class="cast-quote">「哇哈哈哈哈！！……？」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-orange-meme-cat.jpg" alt="官方原创伙伴 大橘" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">大橘</h3>
-                <span class="cast-kind">省电胖橘</span>
-              </div>
-              <p class="cast-role">瘫沙发半眯死鱼眼的极致无语胖猫</p>
-              <p class="cast-quote">「……啊？我这边连翻个身都得看黄历。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-malou.jpg" alt="官方原创伙伴 打工吗喽" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">打工吗喽</h3>
-                <span class="cast-kind">社畜小猕猴</span>
-              </div>
-              <p class="cast-role">挂工牌捧冰美式的早八加班同壕战友</p>
-              <p class="cast-quote">「工牌还挂着呢，魂已经提前回山上了。」</p>
-            </div>
-          </article>
-
-          <article class="cast-card">
-            <div class="cast-thumb">
-              <img src="./assets/cast-tibetan-fox.jpg" alt="官方原创伙伴 老方" width="640" height="640" loading="lazy" />
-            </div>
-            <div class="cast-meta">
-              <div class="cast-head">
-                <h3 class="cast-name">老方</h3>
-                <span class="cast-kind">冷面藏狐</span>
-              </div>
-              <p class="cast-role">大方脸半眯眼、一语扎穿草台班子</p>
-              <p class="cast-quote">「整个草台班子能撑到现在，全靠各位硬演。」</p>
-            </div>
-          </article>
+        <div class="cast-filter-bar" role="group" aria-label="按类别筛选伙伴">
+          <button type="button" class="cast-filter" data-filter="all" aria-pressed="true">全部 (19)</button>
+          <button type="button" class="cast-filter" data-filter="male" aria-pressed="false">人气男主 (5)</button>
+          <button type="button" class="cast-filter" data-filter="female" aria-pressed="false">心动少女 (5)</button>
+          <button type="button" class="cast-filter" data-filter="pet" aria-pressed="false">治愈萌宠 (5)</button>
+          <button type="button" class="cast-filter" data-filter="meme" aria-pressed="false">抽象显眼包 (4)</button>
         </div>
 
-        <div class="custom-panel">
-          <div class="custom-panel-head">
-            <div>
-              <h3>也完整支持「自定义专属伙伴」</h3>
-              <p>不只是选现成角色——上传一张照片、写几句小脾气，就能把现实里的毛孩子、桌边玩偶或脑海里的原创角色请进你的日常画册。</p>
-            </div>
-            <a class="btn btn-secondary btn-sm" href="#download">下载体验自定义</a>
-          </div>
-
-          <div class="custom-grid">
-            <div class="custom-item">
-              <span class="custom-tag">照片一拍即用</span>
-              <h4>自家猫狗、玩偶与身边小物</h4>
-              <p>在「伙伴」页上传 1 张自家宠物照、毛绒玩偶或心爱摆件的照片，伙伴会在每次回应画里认得它的毛色、五官与神态。</p>
-            </div>
-            <div class="custom-item">
-              <span class="custom-tag">形象与性格全自定义</span>
-              <h4>原创自设（OC）与专属相处感</h4>
-              <p>自由设定伙伴名字、参考形象、说话口吻、性格特点、小习惯与相处关系，既可温柔克制，也可毒舌互怼。</p>
-            </div>
-            <div class="custom-item">
-              <span class="custom-tag">文字卡快速起步</span>
-              <h4>社区纯文字人设卡灵感模板</h4>
-              <p>懒得从零写设定时，可在 App 内一键套用社区纯文字性格卡模板并自由二次改写，再按需配上你自己的形象参考图。</p>
-            </div>
-          </div>
-
-          <div class="custom-foot">
-            <span>官方原创伙伴阵容也会持续扩充上新；所有自定义伙伴形象均仅存放在你的私有空间，不对外公开。</span>
-            <a href="./privacy.html">查看隐私与数据隔离说明 →</a>
-          </div>
-        </div>
+        <div class="cast-grid" id="cast-grid"></div>
+        <p class="cast-footnote">也可以在 App 里上传 1–3 张照片，请自家猫狗、桌边玩偶或自设（OC）成为专属伙伴。内测期间免费开放，参考照仅保存在你本人的隔离空间。</p>
       </div>
     </section>
 
-    <!-- Download & Privacy -->
+    <!-- Download & Beta Welcome Credits -->
     <section id="download" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>带走拾光（Withmo）内测版</h2>
-          <p class="section-sub">Android 可直接下载官方签名安装包，无需 Google Play；iOS 通过 Apple TestFlight 通道陆续开放。</p>
+          <h2>下载拾光（Withmo）内测版</h2>
+          <p class="section-sub">现役与新注册内测账号均自动到账 100 次伙伴回应（1 次 = 1 幅画 + 1 句回信，永久有效）。</p>
         </div>
 
         <div class="download-grid">
           <article class="channel-card is-primary">
             <div>
-              <span class="channel-badge">Android 直接安装 · 无需 Google Play</span>
-              <h3>Android 官方签名 APK（<span data-version-badge>v0.17.0</span>）</h3>
-              <p>适配主流 64 位安卓手机（小米 / 华为 / OPPO / vivo / 三星 / Pixel），安装包约 41 MB，内测期免费体验。</p>
+              <span class="channel-badge">Android 官方签名直装 · 无需 Google Play</span>
+              <h3>Android 安装包（<span data-version-badge>v0.17.0</span>）</h3>
+              <p>支持主流 64 位安卓手机（小米 / 华为 / OPPO / vivo / 三星 / Pixel），安装包约 44 MB，注册登录即到账 100 次回应。</p>
               <ol class="install-steps">
-                <li>若从微信或小红书进入，请先点右上角选择<strong>「在浏览器打开」</strong>。</li>
-                <li>点击下方按钮下载 Android APK 安装包并打开。</li>
-                <li>首次安装如系统提示「允许来自此来源的应用」，勾选允许即可完成安装（若曾装过旧测试版，登录后云端记忆会自动同步）。</li>
+                <li>若从微信或小红书打开本页，先点右上角选择<strong>「在浏览器打开」</strong>。</li>
+                <li>点击下方按钮下载 APK 并打开安装（旧测试版用户直接在 App「我的 → 检查更新」即可升级）。</li>
+                <li>首次安装如系统提示「允许来自此来源的应用」，勾选允许即可完成。</li>
               </ol>
-              <div class="checksum-line" id="apk-checksum">SHA-256: 688c0b6c8e7dec19af1f015632410b58724d4cb635e661e6a63da8c908b164ca</div>
+              <div class="checksum-line" id="apk-checksum">SHA-256: 15951afb540b8c311b4829ec43ec41bd83c6ab1965d665c4de0baa61e348553b</div>
             </div>
             <div>
               <a class="btn btn-primary" data-apk-link href="#">立即下载 Android 安装包</a>
@@ -1247,11 +1331,11 @@
             <div>
               <span class="channel-badge is-sage">iOS · Apple TestFlight</span>
               <h3>iPhone / iPad 内测通道</h3>
-              <p id="ios-desc">iOS 版本正在完成 Apple TestFlight 审核配置。留下你的 Apple ID 邮箱或直接发邮件，上线后第一时间发送公开邀请链接。</p>
+              <p id="ios-desc">iOS 版本正在准备 Apple TestFlight 审核。发邮件留下你的 Apple ID，通道开放后第一时间发送公开邀请链接。</p>
               <ol class="install-steps">
                 <li>在 App Store 免费安装苹果官方 <strong>TestFlight</strong> 应用。</li>
-                <li>点击我们的 TestFlight 邀请链接即可安装拾光 iOS 内测版。</li>
-                <li>同一账号与 Android 端实时同步日历、记忆与图册。</li>
+                <li>点击我们发出的 TestFlight 链接即可安装拾光 iOS 内测版。</li>
+                <li>与 Android 端共用同一账号，100 次内测回应、日历与图册实时同步。</li>
               </ol>
             </div>
             <div>
@@ -1262,18 +1346,18 @@
           </article>
         </div>
 
-        <div class="trust-grid" aria-label="隐私与费用承诺">
+        <div class="trust-grid" aria-label="费用与数据说明">
           <div class="trust-item">
-            <h4>绝不静默自动扣费</h4>
-            <p>内测期间免费开放；未来正式期主推「永不过期按次买断包」，失败自动退回次数，绝不偷偷转月订阅。</p>
+            <h4>内测直接送 100 次，无自动续费</h4>
+            <p>新老内测用户均赠送 100 次永久有效的回应额度；生成失败自动退回，不绑定任何自动扣费订阅。</p>
           </div>
           <div class="trust-item">
-            <h4>绝不拿日记训练公开模型</h4>
-            <p>文字、宠物照与生成作品仅存放在受行级权限隔离的私有空间中，不出售数据，不用于公开模型训练。</p>
+            <h4>日记与宠物照不用于公开训练</h4>
+            <p>文字记录、自定义照片与生成作品存放在账号隔离空间中，仅本人可访问，不出售数据，不用于公开模型训练。</p>
           </div>
           <div class="trust-item">
-            <h4>随时导出与永久删号</h4>
-            <p>无需发工单或联系客服，在 App「我的 → 隐私与数据」中即可随时自助导出记录或彻底删除账号。</p>
+            <h4>随时导出，随时删号</h4>
+            <p>在 App「我的 → 隐私与数据」中可随时自助导出全部记录，或一键永久删除账号与云端全部图片。</p>
           </div>
         </div>
       </div>
@@ -1293,49 +1377,320 @@
     </div>
   </footer>
 
+  <!-- Character Feedback Preview Modal -->
+  <div class="modal-backdrop" id="cast-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="关闭角色档案">×</button>
+      <div class="modal-top">
+        <div class="modal-portrait">
+          <img id="modal-img" src="" alt="" width="240" height="240" />
+        </div>
+        <div>
+          <span class="artwork-example-tag" id="modal-kind"></span>
+          <h3 class="modal-name" id="modal-name"></h3>
+          <p class="modal-archetype" id="modal-archetype"></p>
+          <p class="modal-bio" id="modal-bio"></p>
+        </div>
+      </div>
+      <div class="modal-samples">
+        <div class="modal-samples-title">模拟反馈 · 遇到这些事时 TA 会这么接</div>
+        <div id="modal-samples-list"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // =========================================================================
-    // 发布配置：更新版本或切换 GitHub Releases / TestFlight 链接时只需改这里
-    // =========================================================================
     const SITE_CONFIG = {
       androidVersion: 'v0.17.0',
-      // 托管于零源码公开仓库 YichenBC/withmo-site 的 GitHub Releases（仅含签名二进制 APK）
       androidApkUrl: 'https://github.com/YichenBC/withmo-site/releases/download/v0.17.0/withmo-0.17.0-v92-arm64.apk',
       androidSha256: '15951afb540b8c311b4829ec43ec41bd83c6ab1965d665c4de0baa61e348553b',
-      // 拿到苹果公开 TestFlight 链接后填入，如 'https://testflight.apple.com/join/XXXXXXXX'
       iosTestFlightUrl: '',
       supportEmail: 'gongyc18@gmail.com',
     };
 
-    const SAMPLES = {
-      mianmian: {
-        img: './assets/sample-mianmian.jpg',
-        alt: '绵绵在暖灯桌前守着白耳机的回应插画',
-        date: '2026 · 12 · 02',
-        tag: '真实生成样本 · 绵绵',
-        moment: '我记下：「终于到家了，想安安静静听一首歌。」',
-        speaker: '绵绵',
-        utterance: '「唔……那副白耳机，我只提这一声。」',
+    const SCENARIOS = {
+      overtime: '「方案改到第八版，终于发出去，累瘫在工位。」',
+      credit: '「忙活一周的材料，汇报时名字被改成了别人。」',
+      passed: '「悬了一周的结果刚出来，居然一把过了！」',
+    };
+
+    const DEMO_PARTNERS = {
+      shenyan: {
+        name: '沈厌', badge: '暗黑共谋', img: './assets/cast-shenyan.jpg',
+        replies: {
+          overtime: { text: '「行了，今晚这破事就到这儿。剩下的明天再收拾，反正天亮前也干不完。」', cue: '' },
+          credit: { text: '「敢伸手拿你的东西，胆子挺肥。这笔账先记着。」', cue: '' },
+          passed: { text: '「我就说这点阵仗压不住你——今晚想怎么高兴，都不过分。」', cue: '' },
+        },
       },
-      aling: {
-        img: './assets/sample-aling.jpg',
-        alt: '阿绫在傍晚银杏道散步回眸的回应插画',
-        date: '2026 · 11 · 29',
-        tag: '真实生成样本 · 阿绫',
-        moment: '我记下：「下班想慢慢走一段，忽然想起那片黄叶。」',
-        speaker: '阿绫',
-        utterance: '「哦豁，那抹银杏黄，我也舍不得一眼看完。」',
+      lubai: {
+        name: '陆白', badge: '雨夜白月光', img: './assets/cast-lubai.jpg',
+        replies: {
+          overtime: { text: '「忙到这么晚啊。灯太亮晃眼睛，我把桌上那盏先拧暗了点。」', cue: '' },
+          credit: { text: '「名字改得了，真本事又抢不走。不过确实挺气人的，别憋着。」', cue: '' },
+          passed: { text: '「过了呀……真好，悬了这么久，今晚终于能踏实喘口气了。」', cue: '' },
+        },
       },
-      luyu: {
-        img: './assets/sample-luyu.jpg',
-        alt: '陆屿俯身看窗台薄荷盆栽的回应插画',
-        date: '2026 · 11 · 27',
-        tag: '真实生成样本 · 陆屿',
-        moment: '我记下：「现在又看着窗台发呆，不知道它什么时候会长。」',
-        speaker: '陆屿',
-        utterance: '「行，我陪你等，薄荷又不打卡。」',
+      xieli: {
+        name: '谢离', badge: '傲娇画家', img: './assets/cast-xieli.jpg',
+        replies: {
+          overtime: { text: '「谁大晚上还逼人干活啊，审美和良心一块儿下线了？快歇着去。」', cue: '' },
+          credit: { text: '「啊？照着别人的东西签自己名字，脸皮挺厚啊他！别理他，气坏自己多不值。」', cue: '' },
+          passed: { text: '「早说过你肯定行嘛！……咳，也没多意外，也就稍微替你高兴了那么一点点。」', cue: '' },
+        },
+      },
+      dafeiyu: {
+        name: '大肥鱼', badge: '蓝鲸少女', img: './assets/cast-dafeiyu.jpg',
+        replies: {
+          overtime: { text: '「我刚认真推演了一下：今天已经超额运转了，申请原地翻肚皮待机！」', cue: '' },
+          credit: { text: '「等等，我 CPU 都要烧冒烟了——干活的是你，领功的是他，这逻辑明显有 bug 啊！」', cue: '' },
+          passed: { text: '「哇过啦！！这么厉害的事，我现在就去盛两大碗米饭替你庆功！」', cue: '' },
+        },
+      },
+      malou: {
+        name: '打工吗喽', badge: '社畜战友', img: './assets/cast-malou.jpg',
+        replies: {
+          overtime: { text: '「我脖子这工牌还挂着呢，魂已经提前下班回山上了。」', cue: '' },
+          credit: { text: '「离谱，这功劳倒比我还会打卡，自己跑别人名下去了？」', cue: '' },
+          passed: { text: '「太牛啦！！我这就把工牌翻个面，等下班去买颗最甜的大桃子庆祝！」', cue: '' },
+        },
+      },
+      naiwa: {
+        name: '奶蛙', badge: '抽象蛋黄蛙', img: './assets/cast-naiwa.jpg',
+        replies: {
+          overtime: { text: '「嘶——」', cue: '画面动作：四脚摊平贴在地板上，一只短脚悬在半空陪你发直。' },
+          credit: { text: '「……？」', cue: '画面动作：僵硬直立，绿圈圆眼清澈愚蠢地凝视空气三秒。' },
+          passed: { text: '「嘎哈哈哈哈！！」', cue: '画面动作：圆肚朝天疯狂拍肚皮，差点原地翻滚。' },
+        },
       },
     };
+
+    const SCREEN_PAIRS = {
+      home: [
+        { src: './assets/app-screen-today.jpg', alt: '拾光 v0.17.0 今日首页实机截图' },
+        { src: './assets/app-screen-rolecard.jpg', alt: '拾光 v0.17.0 伙伴角色卡实机截图' },
+      ],
+      roster: [
+        { src: './assets/app-screen-roster.jpg', alt: '拾光 v0.17.0 全屏 19 位伙伴图鉴墙实机截图' },
+        { src: './assets/app-screen-dossier.jpg', alt: '拾光 v0.17.0 角色档案详情页实机截图' },
+      ],
+      compose: [
+        { src: './assets/app-screen-compose.jpg', alt: '拾光 v0.17.0 记瞬间界面实机截图' },
+        { src: './assets/app-screen-today.jpg', alt: '拾光 v0.17.0 今日首页实机截图' },
+      ],
+    };
+
+    const CAST = [
+      {
+        id: 'shenyan', group: 'male', name: '沈厌', kind: '暗黑共谋', img: './assets/cast-shenyan.jpg',
+        role: '散漫纵容、把麻烦替你挡在外头',
+        quote: '「行了，今晚这破事就到这儿。」',
+        bio: '对外人冷淡散漫、自带压迫感，唯独对你从不端架子也不讲大道理。说话低沉松弛，带着一种不管外头多吵都站你这边的兜底感。',
+        samples: [
+          ['加班累瘫', '「行了，今晚这破事就到这儿。剩下的明天再收拾，反正天亮前也干不完。」'],
+          ['被人抢功', '「敢伸手拿你的东西，胆子挺肥。这笔账先记着。」'],
+          ['临时想摆烂', '「想偷懒就偷懒，在我这儿不用装乖。」'],
+        ],
+      },
+      {
+        id: 'lubai', group: 'male', name: '陆白', kind: '雨夜白月光', img: './assets/cast-lubai.jpg',
+        role: '银发雨夜、话轻却极稳当',
+        quote: '「外头雨还大，慢慢来就行。」',
+        bio: '很少和外人热络的银发独立钟表修复师，清冷温和、零说教。不讲肉麻情话，总能很安静地接住你的疲惫。',
+        samples: [
+          ['加班很晚', '「忙到这么晚啊。灯太亮晃眼睛，我把桌上那盏先拧暗了点。」'],
+          ['下雨天心情闷', '「外头雨还没停，反正我也没急着回，慢慢来就行。」'],
+          ['只想静静', '「嗯，不说话也行。我就待在这边，不吵你。」'],
+        ],
+      },
+      {
+        id: 'xieli', group: 'male', name: '谢离', kind: '傲娇画家', img: './assets/cast-xieli.jpg',
+        role: '嘴毒挑剔却两秒破功的炽烈活人感',
+        quote: '「丑是丑了点——不过歪得还挺有灵气，留着吧。」',
+        bio: '袖口总沾着钴蓝颜料的青年画家，平时爱挑审美毛病、嘴硬爱斗嘴，可看你开心或受委屈时，护短两秒就露馅。',
+        samples: [
+          ['小手作歪了', '「丑是丑了点……不过歪得还挺有灵气，算了，留着吧，别扔。」'],
+          ['考过/好消息', '「早说过你肯定行嘛！……咳，也没多意外，也就稍微替你高兴了那么一点点。」'],
+          ['拍到好看晚霞', '「哟，这次构图还行嘛，颜色挺正，勉强过关，够格进我的灵感库。」'],
+        ],
+      },
+      {
+        id: 'xiewuchen', group: 'male', name: '谢无尘', kind: '雪夜剑客', img: './assets/cast-xiewuchen.jpg',
+        role: '银发雪夜、清冷温柔又立场分明',
+        quote: '「我这边雪刚停，檐下挂着盏暖灯。」',
+        bio: '身负风雪故事的银发古风剑客，话少却字字有温度，不通现代网络梗，只在你受委屈或熬神时稳稳站你这边。',
+        samples: [
+          ['深夜耗神', '「夜已深，灯下最耗心神。余下的事留到明朝，先歇歇吧。」'],
+          ['遭遇不公', '「明明是你费尽心力所成，旁人倒敢顺手摘果。此事不公，我替你记下。」'],
+          ['小失误懊恼', '「行路偶有绊脚，算不得什么大事，拍拍雪便过去了。」'],
+        ],
+      },
+      {
+        id: 'huawujiu', group: 'male', name: '花无咎', kind: '红衣浪子', img: './assets/cast-huawujiu.jpg',
+        role: '摇扇看小人笑话的江湖笑面狐',
+        quote: '「好一张厚脸皮，真叫人开了眼。」',
+        bio: '一袭暗红锦衣、手摇墨竹折扇的江湖浪子，生性爱看热闹，最擅长笑眯眯一句戳破虚伪小人，替你把闷气笑散。',
+        samples: [
+          ['被抢功委屈', '「呵，活儿没沾半点边，领赏倒跑得比谁都快——好一张厚脸皮，真叫人开了眼。」'],
+          ['拿到好结果', '「漂亮！这回赢得实在痛快，连我手里这把扇子都忘了摇。」'],
+          ['深夜加班', '「更都打过几轮了，还跟那堆杂务较劲呢？不如趁早收摊听雨去。」'],
+        ],
+      },
+      {
+        id: 'dafeiyu', group: 'female', name: '大肥鱼', kind: '蓝鲸少女', img: './assets/cast-dafeiyu.jpg',
+        role: '深度思索三秒就拐去干饭的元气少女',
+        quote: '「我刚深度思考了三秒：先盛碗白米饭！」',
+        bio: '头顶翘呆毛与蓝鲸鳍耳的迷糊少女，擅长对着正经难题严肃推演三秒，然后脑洞一拐奔向干饭或原地翻肚皮待机。',
+        samples: [
+          ['纠结做选择', '「这道题分了两条岔路，我想了三秒，结果脑子自己在路口摆了个饭摊。」'],
+          ['拿到好消息', '「哇过啦！！这么厉害的事，我现在就去盛两大碗米饭替你庆功！」'],
+          ['摸鱼放空', '「别问，现在脑子繁忙，正在海面咕噜咕噜吐泡泡。」'],
+        ],
+      },
+      {
+        id: 'missk', group: 'female', name: '克小姐', kind: '复古大小姐', img: './assets/cast-missk.jpg',
+        role: '温柔聪慧、带点书卷冷幽默的知音',
+        quote: '「今天到这儿已经很体面啦，先喘口气吧。」',
+        bio: '偏爱精装书与红茶的知性大小姐，情绪极稳，总能听懂你的弦外之音，把拧成一团的心绪轻巧抚顺。',
+        samples: [
+          ['忙完一天', '「折腾这么一整天够累人了，剩下的交给明天吧，今天到这儿已经很体面啦。」'],
+          ['搞砸小事自责', '「偶尔画歪两笔算不上什么大错，草稿纸本来就是留给试错用的呀。」'],
+          ['分享奇怪脑洞', '「这个想法拐得挺出人意料的，但我还蛮喜欢这种不按套路来的灵光。」'],
+        ],
+      },
+      {
+        id: 'feili', group: 'female', name: '绯璃', kind: '古风狐妖', img: './assets/cast-feili.jpg',
+        role: '烟雨茶楼里慵懒明眼的老板娘',
+        quote: '「好消息最下茶，我这一盏都喝出回甘了。」',
+        bio: '守着古巷尽头茶楼的绯衣狐妖老板娘，一眼看穿俗人的小算盘，说话慢条斯理带着几分戏谑柔意。',
+        samples: [
+          ['被抢功委屈', '「借旁人的好茶充自家招牌，喝进嘴里也不嫌涩得慌，真够可笑的。」'],
+          ['夜深疲惫', '「外头夜凉，我楼上刚收完末桌，壶里还温着茶呢——你也别再熬着了。」'],
+          ['偷懒放空', '「今日楼下也清净，正好把账本一合听雨发呆，偷得半日闲呢。」'],
+        ],
+      },
+      {
+        id: 'limei', group: 'female', name: '栗莓', kind: '黑粉酷妹', img: './assets/cast-limei.jpg',
+        role: '嘴硬炸毛护短、见甜品两秒破功',
+        quote: '「哈？凭什么啊，我已经把他记进拉黑本了！」',
+        bio: '黑粉双马尾亚文化酷妹，对不熟的人懒得营业，对你却敏锐得要命——你一受气她比你先翻脸。',
+        samples: [
+          ['被甩锅气到', '「哈？凭什么啊！干活的又不是他，这人名字我先记小本本上拉黑了！」'],
+          ['买到草莓甜点', '「哇这奶油——咳，我是说，甜度勉强过关，顺路让我多看两眼。」'],
+          ['周末宅家', '「外面人类太吵了，我今天也缩在粉色地毯上当一只黑粉蘑菇。」'],
+        ],
+      },
+      {
+        id: 'aling', group: 'female', name: '阿绫', kind: '异界老友', img: './assets/cast-lilac-elf.jpg',
+        role: '松弛毒舌、护短酷飒的损友',
+        quote: '「哦豁，这点热闹，算我一份。」',
+        bio: '倦懒里带坏笑的老友，轻轻一句冷幽默就把沉重戳破，遇到你被欺负时漫不经心一下收成锋芒。',
+        samples: [
+          ['工作被抢功', '「哦豁，这脸皮，城墙看了都得拜师。」'],
+          ['拿不定主意', '「再挑下去，选项都要长胡子了。你最想要哪个？」'],
+          ['低落不想说话', '「行，今天嘴巴放假。我也偷个懒。」'],
+        ],
+      },
+      {
+        id: 'inkcat', group: 'pet', name: '墨点', kind: '奶牛猫', img: './assets/cast-ink-cat.jpg',
+        role: '嘴硬护短的居委会猫老大',
+        quote: '「全家归我管，你也算。」',
+        bio: '半耷着眼审视一切的居委会猫老大，什么快递和饭菜都要亲自质检，嘴上嫌麻烦，心里把你划进了地盘。',
+        samples: [
+          ['做饭翻车', '「啧，这黑度，拿去当门挡倒挺结实。」'],
+          ['拆开快递', '「里头归你，这纸箱——先归我验个货。」'],
+          ['分享小成就', '「嗯，还算有两下子。尾巴？风吹的。」'],
+        ],
+      },
+      {
+        id: 'corgi', group: 'pet', name: '芝士', kind: '柯基犬', img: './assets/cast-corgi.jpg',
+        role: '满级捧场王与馋嘴热血大狗狗',
+        quote: '「哇！这么好的事，怎么能少了我！」',
+        bio: '底盘低、热情高的大耳柯基，芝麻大的好事都值得它郑重捧场，累着回家时也会把热闹先存起来陪你。',
+        samples: [
+          ['外卖到了', '「让我看看！这个香味，值得我开个欢迎会！」'],
+          ['分享成功', '「真的假的！哇！你再说一遍，我还没高兴够！」'],
+          ['累着回家', '「今天电量见底啦？嘿嘿，我的热闹先存着。」'],
+        ],
+      },
+      {
+        id: 'bunny', group: 'pet', name: '绵绵', kind: '棉花兔', img: './assets/cast-plush-bunny.jpg',
+        role: '慢热认真攒小事的口袋小跟班',
+        quote: '「小声说，这件小事，我想好好收着。」',
+        bio: '穿豆绿针织毛衣的 10cm 垂耳棉花兔，慢热害羞，但做每件小事都像在完成重大工程。',
+        samples: [
+          ['捏歪小碗', '「唔……歪得圆滚滚的，像刚烤好的小面包呀。」'],
+          ['身体不舒服', '「呼——今天的事，可以先排在我后面。」'],
+          ['完成一件小事', '「小声说，这么小的一步，我也想认真庆祝。」'],
+        ],
+      },
+      {
+        id: 'capybara', group: 'pet', name: '柚子', kind: '卡皮巴拉', img: './assets/cast-capybara.jpg',
+        role: '头顶小橘子的反内耗大师',
+        quote: '「嗯，天还在。先喘口气。」',
+        bio: '慢半拍、情绪稳得像一壶温茶的水豚，周围越忙乱它的节奏越从容，用朴素冷幽默给焦虑放个假。',
+        samples: [
+          ['截止时间逼近', '「嗯，橘子急了也不会自己剥皮。先看眼前这一页。」'],
+          ['纠结晚饭', '「热乎的就行。别让胃也参加答辩。」'],
+          ['抢到演唱会票', '「哦，好事。头顶这颗橘子都差点没稳住。」'],
+        ],
+      },
+      {
+        id: 'redpanda', group: 'pet', name: '赤豆', kind: '小熊猫', img: './assets/cast-red-panda.jpg',
+        role: '爱举短手装凶、一夸就炸毛',
+        quote: '「别笑！我刚刚站起来真的很威风！」',
+        bio: '遇事先举起两只小黑爪替你撑场面的奶凶小熊猫，被夸一句或闻见苹果香就立刻破功。',
+        samples: [
+          ['被人气到', '「哼哼，谁惹你了？我站起来比他还高一寸！……好吧，半寸。」'],
+          ['被夸可爱', '「不许笑！刚才那是威慑姿势，才不是卖萌。」'],
+          ['加班犯困', '「眼神都飘啦？先歇五分钟，看我的，我替你盯键盘。」'],
+        ],
+      },
+      {
+        id: 'naiwa', group: 'meme', name: '奶蛙', kind: '抽象蛋黄蛙', img: './assets/cast-naiwa.jpg',
+        role: '不说人话、全靠魔性大笑与死寂凝视演喜剧',
+        quote: '「哇哈哈哈哈！！……？」',
+        bio: '根本不会说正常人类安慰句的蛋黄抽象蛙，全部情绪靠捶地狂笑、四脚摊平与清澈愚蠢的凝视演出来。',
+        samples: [
+          ['做饭小翻车', '「哇哈哈哈哈！！」（原地拍肚皮狂笑）'],
+          ['加班累瘫', '「嘶——」（四脚摊平贴在地板上陪你发直）'],
+          ['被抢功无语', '「……？」（僵硬直立，绿圈大眼凝视空气）'],
+        ],
+      },
+      {
+        id: 'orangecat', group: 'meme', name: '大橘', kind: '省电胖橘', img: './assets/cast-orange-meme-cat.jpg',
+        role: '瘫沙发半眯死鱼眼的极致无语胖猫',
+        quote: '「……啊？我这边连翻个身都得看黄历。」',
+        bio: '能躺绝不坐、抬眼皮都嫌费电的宽嘴套橘白大肥猫，专靠死鱼眼短反问接住你最想翻白眼的瞬间。',
+        samples: [
+          ['周一早起', '「星期一这东西，到底是谁想出来折磨大家伙的。」'],
+          ['被抢功无语', '「……啊？功劳现在还会自己长腿跑了？」'],
+          ['决定彻底摆烂', '「早就该这样了，躺着又不花钱。」'],
+        ],
+      },
+      {
+        id: 'malou', group: 'meme', name: '打工吗喽', kind: '社畜小猕猴', img: './assets/cast-malou.jpg',
+        role: '挂工牌捧冰美式的早八加班战友',
+        quote: '「工牌还挂着呢，魂已经提前回山上了。」',
+        bio: '穿皱格子衬衫、胸前挂工牌、手捧冰美式的同频打工人战友，熬夜写周报也绝不歌颂吃苦。',
+        samples: [
+          ['开冗长废话会', '「我手里这杯冰美式的冰块，怕是要比这会先化完。」'],
+          ['偷偷摸鱼成功', '「嘘，刚带薪发了五分钟呆，感觉命又续回来了。」'],
+          ['放假/周末', '「终于放假了！工牌一摘，今天谁也别跟我提早八！」'],
+        ],
+      },
+      {
+        id: 'tibetanfox', group: 'meme', name: '老方', kind: '冷面藏狐', img: './assets/cast-tibetan-fox.jpg',
+        role: '大方脸半眯眼、一语扎穿草台班子',
+        quote: '「整个草台班子能撑到现在，全靠各位硬演。」',
+        bio: '围着灰围巾的厌世大方脸藏狐，零感叹号、零鸡汤，专靠一本正经说大实话把形式主义一针扎破。',
+        samples: [
+          ['职场形式主义', '「三句话能说清的事非要写五十页，大家精力都挺充沛的。」'],
+          ['普通吃顿晚饭', '「能吃饱、没踩雷，今天已经跑赢大盘了。」'],
+          ['临时加班', '「这年头最守时的业务，大概就是下班前的临时加班了。」'],
+        ],
+      },
+    ];
 
     // Hydrate download links & version labels
     document.querySelectorAll('[data-apk-link]').forEach(el => {
@@ -1346,9 +1701,7 @@
       el.textContent = SITE_CONFIG.androidVersion;
     });
     const checksumEl = document.getElementById('apk-checksum');
-    if (checksumEl) {
-      checksumEl.textContent = 'SHA-256: ' + SITE_CONFIG.androidSha256;
-    }
+    if (checksumEl) checksumEl.textContent = 'SHA-256: ' + SITE_CONFIG.androidSha256;
 
     if (SITE_CONFIG.iosTestFlightUrl) {
       document.querySelectorAll('[data-ios-link]').forEach(el => {
@@ -1360,46 +1713,170 @@
         el.textContent = '加入 iOS TestFlight 内测';
       });
       const iosDesc = document.getElementById('ios-desc');
-      if (iosDesc) {
-        iosDesc.textContent = 'iOS TestFlight 公测通道已开放！先在 App Store 安装免费 TestFlight，再点下方按钮即可加入拾光内测。';
-      }
+      if (iosDesc) iosDesc.textContent = 'iOS TestFlight 公测通道已开放！先在 App Store 安装免费 TestFlight，再点下方按钮即可加入拾光内测。';
     }
 
-    // WeChat in-app browser hint
     if (/MicroMessenger/i.test(navigator.userAgent)) {
       const tip = document.getElementById('wechat-tip');
       if (tip) tip.classList.add('is-visible');
     }
 
-    // Interactive keepsake switcher
-    const imgEl = document.getElementById('sample-img');
-    const dateEl = document.getElementById('sample-date');
-    const tagEl = document.getElementById('sample-tag');
-    const momentEl = document.getElementById('sample-moment');
-    const speakerEl = document.getElementById('sample-speaker');
-    const utteranceEl = document.getElementById('sample-utterance');
+    // Hero Interactive Feedback Simulator
+    let activeScenario = 'overtime';
+    let activePartner = 'shenyan';
+    const demoImg = document.getElementById('demo-img');
+    const demoBadge = document.getElementById('demo-badge');
+    const demoMoment = document.getElementById('demo-moment');
+    const demoSpeaker = document.getElementById('demo-speaker');
+    const demoReply = document.getElementById('demo-reply');
+    const demoCue = document.getElementById('demo-cue');
 
-    document.querySelectorAll('[data-sample]').forEach(btn => {
+    function renderDemo() {
+      const p = DEMO_PARTNERS[activePartner];
+      const r = p.replies[activeScenario];
+      if (demoImg) { demoImg.src = p.img; demoImg.alt = p.name; }
+      if (demoBadge) demoBadge.textContent = p.badge;
+      if (demoMoment) demoMoment.textContent = SCENARIOS[activeScenario];
+      if (demoSpeaker) demoSpeaker.textContent = p.name;
+      if (demoReply) demoReply.textContent = r.text;
+      if (demoCue) {
+        demoCue.textContent = r.cue || '';
+        demoCue.style.display = r.cue ? 'block' : 'none';
+      }
+    }
+
+    document.querySelectorAll('[data-scenario]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-sample');
-        const item = SAMPLES[key];
-        if (!item || !imgEl) return;
-        document.querySelectorAll('[data-sample]').forEach(other => {
-          other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
-        });
-        imgEl.style.opacity = '0.35';
-        window.setTimeout(() => {
-          imgEl.src = item.img;
-          imgEl.alt = item.alt;
-          if (dateEl) dateEl.textContent = item.date;
-          if (tagEl) tagEl.textContent = item.tag;
-          if (momentEl) momentEl.textContent = item.moment;
-          if (speakerEl) speakerEl.textContent = item.speaker;
-          if (utteranceEl) utteranceEl.textContent = item.utterance;
-          imgEl.style.opacity = '1';
-        }, 120);
+        activeScenario = btn.getAttribute('data-scenario');
+        document.querySelectorAll('[data-scenario]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        renderDemo();
       });
     });
+    document.querySelectorAll('[data-demo-partner]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePartner = btn.getAttribute('data-demo-partner');
+        document.querySelectorAll('[data-demo-partner]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        renderDemo();
+      });
+    });
+    renderDemo();
+
+    // Real App Screens Switcher
+    const screenLeft = document.getElementById('screen-left');
+    const screenRight = document.getElementById('screen-right');
+    document.querySelectorAll('[data-screen-pair]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pair = SCREEN_PAIRS[btn.getAttribute('data-screen-pair')];
+        if (!pair || !screenLeft || !screenRight) return;
+        document.querySelectorAll('[data-screen-pair]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        screenLeft.src = pair[0].src; screenLeft.alt = pair[0].alt;
+        screenRight.src = pair[1].src; screenRight.alt = pair[1].alt;
+      });
+    });
+
+    // Render 19-Cast Roster Wall + Category Filtering + Feedback Dossier Modal
+    const castGrid = document.getElementById('cast-grid');
+    const modal = document.getElementById('cast-modal');
+    const modalClose = document.getElementById('modal-close');
+    const modalImg = document.getElementById('modal-img');
+    const modalKind = document.getElementById('modal-kind');
+    const modalName = document.getElementById('modal-name');
+    const modalArchetype = document.getElementById('modal-archetype');
+    const modalBio = document.getElementById('modal-bio');
+    const modalSamplesList = document.getElementById('modal-samples-list');
+    let lastTrigger = null;
+
+    function openCastModal(item, trigger) {
+      lastTrigger = trigger;
+      modalImg.src = item.img; modalImg.alt = item.name;
+      modalKind.textContent = item.kind;
+      modalName.textContent = item.name;
+      modalArchetype.textContent = item.role;
+      modalBio.textContent = item.bio;
+      modalSamplesList.innerHTML = '';
+      item.samples.forEach(([when, say]) => {
+        const row = document.createElement('div');
+        row.className = 'modal-sample-row';
+        const w = document.createElement('div');
+        w.className = 'modal-sample-when';
+        w.textContent = when;
+        const s = document.createElement('div');
+        s.className = 'modal-sample-say';
+        s.textContent = say;
+        row.appendChild(w);
+        row.appendChild(s);
+        modalSamplesList.appendChild(row);
+      });
+      modal.classList.add('is-open');
+      modalClose.focus();
+    }
+
+    function closeCastModal() {
+      modal.classList.remove('is-open');
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    CAST.forEach(item => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'cast-card';
+      card.setAttribute('data-group', item.group);
+      card.setAttribute('aria-label', `查看 ${item.name} 的角色介绍与模拟反馈`);
+      card.innerHTML = `
+        <div class="cast-thumb">
+          <img src="${item.img}" alt="${item.name}" width="320" height="320" loading="lazy" />
+          <span class="cast-kind-pill">${item.kind}</span>
+        </div>
+        <div class="cast-meta">
+          <div class="cast-name-row">
+            <h3 class="cast-name">${item.name}</h3>
+            <span class="cast-try">听回信 ›</span>
+          </div>
+          <p class="cast-role">${item.role}</p>
+          <p class="cast-quote">${item.quote}</p>
+        </div>
+      `;
+      card.addEventListener('click', () => openCastModal(item, card));
+      castGrid.appendChild(card);
+    });
+
+    const customCard = document.createElement('a');
+    customCard.href = '#download';
+    customCard.className = 'cast-card cast-card-custom';
+    customCard.setAttribute('data-group', 'custom-all');
+    customCard.setAttribute('aria-label', '上传自家宠物、玩偶或原创自设作为专属伙伴');
+    customCard.innerHTML = `
+      <div class="cast-custom-art">
+        <span class="cast-kind-pill">免费开放</span>
+        <span class="cast-custom-plus" aria-hidden="true">+</span>
+        <p>传 1–3 张照片<br />把宠物或自设请进画册</p>
+      </div>
+      <div class="cast-meta">
+        <div class="cast-name-row">
+          <h3 class="cast-name">自传伙伴</h3>
+          <span class="cast-try">去下载 ›</span>
+        </div>
+        <p class="cast-role">支持自家猫狗、桌边玩偶与原创 OC</p>
+        <p class="cast-quote">「内测免费开放上传，参考照仅本人可见。」</p>
+      </div>
+    `;
+    castGrid.appendChild(customCard);
+
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        document.querySelectorAll('.cast-card').forEach(card => {
+          const group = card.getAttribute('data-group');
+          const match = filter === 'all' ? true : group === filter;
+          card.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+
+    modalClose.addEventListener('click', closeCastModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeCastModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeCastModal(); });
   </script>
 </body>
 </html>
