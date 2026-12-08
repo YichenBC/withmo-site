@@ -30,8 +30,8 @@
 :root {
   --p-bg: #f7f2e9; --p-surface: #ede5d6; --p-ink: #26201b; --p-muted: #61584e;
   --p-accent: #24533f; --p-accent-ink: #ffffff; --p-action: #24533f; --p-action-ink: #ffffff;
-  --p-inv-bg: #1c1814; --p-inv-surface: #26211b; --p-inv-ink: #f5efe4; --p-inv-muted: #aca294;
-  --p-inv-accent: #36755a; --p-inv-accent-ink: #ffffff; --p-inv-action: #36755a; --p-inv-action-ink: #ffffff;
+  --p-inv-bg: #1c1814; --p-inv-surface: #25201b; --p-inv-ink: #f5efe4; --p-inv-muted: #b0a698;
+  --p-inv-accent: #36755a; --p-inv-accent-ink: #ffffff; --p-inv-action: #24533f; --p-inv-action-ink: #ffffff;
   --font-display: "Manrope", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
   --font-text: "Manrope", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -41,9 +41,21 @@
   --ly-scale: 0.97;
 }
 
-/* Brand mark & crisp tonal secondary/tab alignment */
+/* Brand mark, translucent header, crisp tactile buttons & tabs */
+header.nav {
+  background: rgb(247 242 233 / .9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgb(38 32 27 / .07);
+}
 .nav__logo img { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; flex: none; }
-.btn--secondary { border-color: color-mix(in oklab, var(--ink) 32%, transparent); }
+[data-buttons] .btn--secondary {
+  background: #fcfaf5;
+  border-color: color-mix(in oklab, var(--ink) 28%, transparent);
+  box-shadow: 0 1px 2px rgb(38 32 27 / .06);
+}
+[data-buttons] .btn--secondary:hover { background: #f2ebe0; }
+.ground-inverse .btn--primary { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); }
 .tabs .m-tab-ind, .tab[aria-selected="true"] { background: var(--action); color: var(--action-ink); border-color: var(--action); }
 .menu-card .panel { --p-h: 168px; }
 .menu-card .frame__img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
@@ -148,9 +160,9 @@
 }
 .hnote__line b { font-weight: 500; color: #26201b; margin-right: 4px; }
 
-/* Section 2: Signature 3-Box Showcase (Partner + Moment -> Feedback) */
-#cases .section-head { margin-bottom: var(--s-5); }
-.cases-tabs { margin-bottom: var(--s-5); }
+/* Section 2: Signature 3-Box Showcase (Partner + Moment -> Full Uncropped Feedback) */
+#cases .section-head { margin-bottom: var(--s-4); }
+.cases-tabs { margin-bottom: var(--s-4); }
 .case-panel[hidden] { display: none; }
 .case-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--r-md); }
 .case-grid { align-items: stretch; }
@@ -159,13 +171,19 @@
   flex-direction: column;
   padding: var(--s-5);
   gap: var(--s-3);
-  height: 520px;
-  background: var(--surface);
-  border-color: var(--line-strong);
+  height: 536px;
+  background: #fcfaf5;
+  border-color: rgb(38 32 27 / .10);
+  box-shadow: 0 12px 30px -22px rgb(38 32 27 / .22);
 }
 .case-box--out {
-  background: var(--surface);
-  border-color: var(--accent);
+  display: grid;
+  grid-template-columns: 326px minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: stretch;
+  background: #fcfaf5;
+  border-color: color-mix(in oklab, var(--accent) 44%, rgb(38 32 27 / .12));
+  box-shadow: 0 18px 42px -26px rgb(36 83 63 / .24);
 }
 .case-step {
   display: flex;
@@ -175,14 +193,32 @@
   font-size: var(--t-label);
   font-weight: 500;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
-.case-step--out { color: var(--ink); }
+.case-step--out {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink);
+}
+.case-step__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e3efe8;
+  color: #24533f;
+  font-size: 12px;
+  font-weight: 500;
+}
 .case-media {
   position: relative;
   width: 100%;
   border-radius: var(--r-md);
   overflow: hidden;
-  background: var(--surface);
+  background: #f3ece0;
+  border: 1px solid rgb(38 32 27 / .06);
   flex: 1 1 auto;
   min-height: 0;
 }
@@ -190,14 +226,45 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center center;
   display: block;
 }
-.case-media--partner { background: #faf6ef; }
-.case-media--partner img { object-fit: cover; object-position: center 12%; }
-.case-media--moment { flex: 0 0 256px; }
-.case-media--output { flex: 1 1 auto; }
-.case-media--output img { object-position: center 42%; }
+.case-media--partner {
+  background: #f6f0e5;
+  padding: 6px 6px 0;
+}
+.case-media--partner img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+.case-media--moment {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.case-media--moment img {
+  object-fit: cover;
+  object-position: center center;
+}
+.case-media--output {
+  width: 100%;
+  height: 100%;
+  background: #eee6d8;
+  box-shadow: 0 8px 24px -14px rgb(38 32 27 / .30);
+}
+.case-media--output img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+.case-out-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 4px 0;
+  gap: var(--s-4);
+}
 .case-title {
   margin: 0;
   font-size: var(--t-card);
@@ -207,9 +274,9 @@
 }
 .case-desc {
   margin: 0;
-  font-size: var(--t-body);
+  font-size: var(--t-small);
   line-height: 1.55;
-  color: var(--ink);
+  color: #463f37;
 }
 .case-note-stage {
   flex: 1 1 auto;
@@ -217,9 +284,10 @@
   flex-direction: column;
   justify-content: center;
   gap: var(--s-3);
-  padding: var(--s-5);
+  padding: var(--s-4);
   border-radius: var(--r-md);
-  background: var(--bg);
+  background: #f3ece0;
+  border: 1px solid rgb(38 32 27 / .06);
 }
 .case-note-kind {
   font-size: var(--t-label);
@@ -228,20 +296,30 @@
 }
 .case-note-quote {
   margin: 0;
-  font-size: var(--t-lead);
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.6;
   color: var(--ink);
   font-weight: 400;
 }
 .case-reply {
   margin: 0;
-  font-size: var(--t-body);
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+  font-size: 19px;
   line-height: 1.55;
   font-weight: 500;
   color: var(--ink);
 }
+.case-out-meta {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
 
-/* Section 2.5: 7-Day Screen-Time Proactive Feedback */
+/* Section 3: Context-Aware Proactive Response (Screen-Time Examples) */
 #screen-time .section-head { margin-bottom: var(--s-4); }
 .signal-tabs { margin-bottom: var(--s-4); }
 .signal-panel[hidden] { display: none; }
@@ -251,14 +329,23 @@
   flex-direction: column;
   padding: var(--s-5);
   gap: var(--s-3);
-  height: 532px;
-  background: var(--bg);
-  border-color: var(--line-strong);
+  height: 536px;
+  background: #fcfaf5;
+  border-color: rgb(38 32 27 / .10);
+  box-shadow: 0 12px 30px -22px rgb(38 32 27 / .22);
 }
-.signal-head { display: grid; gap: 4px; }
-.signal-head__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2); }
+.signal-head { display: grid; gap: 6px; }
+.signal-head__row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); }
 .signal-head h3 { margin: 0; font-size: var(--t-card); font-weight: 500; color: var(--ink); }
-.signal-head span { font-size: var(--t-label); font-weight: 500; color: var(--muted); white-space: nowrap; }
+.signal-head span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #4a4239;
+  background: #f0e8da;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 .signal-head p { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--muted); }
 .signal-media {
   position: relative;
@@ -267,6 +354,7 @@
   border-radius: var(--r-md);
   overflow: hidden;
   background: var(--surface);
+  border: 1px solid rgb(38 32 27 / .06);
 }
 .signal-media img {
   width: 100%;
@@ -289,7 +377,7 @@
   color: var(--ink);
 }
 
-/* Section 3: Dark Gallery Band (3 open contrasting cases) */
+/* Section 4: Dark Gallery Band (3 open contrasting cases) */
 #gallery .section-head { margin-bottom: var(--s-5); }
 .gal-card {
   display: flex;
@@ -297,10 +385,11 @@
   padding: var(--s-5);
   gap: var(--s-3);
   height: 556px;
+  border-color: rgb(245 239 228 / .11);
 }
 .gal-head { display: grid; gap: 4px; }
 .gal-head h3 { margin: 0; font-size: var(--t-card); font-weight: 500; color: var(--ink); }
-.gal-head p { margin: 0; font-size: var(--t-body); line-height: 1.45; color: var(--muted); }
+.gal-head p { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--muted); }
 .gal-media {
   position: relative;
   flex: 1 1 auto;
@@ -308,6 +397,7 @@
   border-radius: var(--r-md);
   overflow: hidden;
   background: #2c2620;
+  border: 1px solid rgb(245 239 228 / .08);
 }
 .gal-media img {
   width: 100%;
@@ -319,9 +409,35 @@
 .gal-media img.gal-media__img--shoes { object-position: center 62%; }
 .gal-reply {
   margin: 0;
-  font-size: var(--t-body);
+  font-size: var(--t-small);
   line-height: 1.5;
   color: var(--ink);
+}
+
+/* Lightbox viewer for full artwork inspection */
+.case-media--output img, .signal-media img, .gal-media img { cursor: zoom-in; }
+.art-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgb(20 17 14 / .86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: zoom-out;
+}
+.art-lightbox[hidden] { display: none; }
+.art-lightbox img {
+  max-width: min(92vw, 720px);
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--r-md);
+  box-shadow: 0 28px 64px -18px rgb(0 0 0 / .65);
+  display: block;
 }
 
 /* Section 4: 18 Cast + Custom Pet Contact Sheet */
@@ -332,8 +448,9 @@
   padding: var(--s-5);
   gap: var(--s-3);
   height: 544px;
-  background: var(--bg);
-  border-color: var(--line-strong);
+  background: #fcfaf5;
+  border-color: rgb(38 32 27 / .10);
+  box-shadow: 0 12px 30px -22px rgb(38 32 27 / .22);
   scroll-margin-top: calc(var(--nav-h, 56px) + 16px);
 }
 .cast-spot__img {
@@ -471,7 +588,8 @@
   object-fit: contain;
   background: #fbf9f4;
   border-radius: var(--r-md);
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgb(38 32 27 / .10);
+  box-shadow: 0 14px 32px -18px rgb(38 32 27 / .28);
   display: block;
 }
 .dl-wechat {
@@ -500,8 +618,10 @@
 @media (max-width: 1279px) {
   .hero-win__media { height: 500px; }
   .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 288px; }
-  .case-box { height: 428px; padding: var(--s-4); }
-  .case-media--moment { flex: 0 0 200px; }
+  .case-box { height: 452px; padding: var(--s-4); gap: var(--s-2); }
+  .case-box--out { grid-template-columns: minmax(0, 226px) minmax(0, 1fr); gap: var(--s-4); align-items: center; }
+  .case-media--output { width: 100%; height: auto; max-height: 100%; aspect-ratio: 2 / 3; }
+  .case-reply { font-size: 16.5px; }
   .signal-card { height: 432px; padding: var(--s-4); gap: var(--s-2); }
   .gal-card { height: 460px; padding: var(--s-4); }
   .cast-spot, .cast-sheet-frame { height: 456px; }
@@ -512,20 +632,24 @@
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .hero-win__media { height: 340px; }
-  #cases .case-box {
+  #cases .case-box:not(.case-box--out) {
+    grid-column: span 6;
+    display: flex;
+    flex-direction: column;
+    height: 300px;
+    padding: var(--s-4);
+    gap: var(--s-2);
+  }
+  #cases .case-box--out {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto auto 1fr;
-    column-gap: var(--s-5);
-    row-gap: var(--s-2);
-    height: 214px;
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: var(--s-5);
+    height: 368px;
     padding: var(--s-4);
+    align-items: stretch;
   }
-  #cases .case-box .case-media, #cases .case-box .case-note-stage { grid-column: 1; grid-row: 1 / span 3; height: 100%; flex: none; }
-  #cases .case-box .case-step { grid-column: 2; grid-row: 1; }
-  #cases .case-box .case-title { grid-column: 2; grid-row: 2; }
-  #cases .case-box .case-desc, #cases .case-box .case-reply { grid-column: 2; grid-row: 3; align-self: center; }
+  #cases .case-box--out .case-media--output { width: 100%; height: 100%; }
   #screen-time .signal-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: var(--s-5); height: 212px; padding: var(--s-4); }
   #screen-time .signal-head { grid-column: 1; grid-row: 1; }
   #screen-time .signal-reply { grid-column: 1; grid-row: 2; align-self: end; }
@@ -551,10 +675,14 @@
   #cases { --hm: 2; }
   .cases-tabs { gap: 6px; margin-bottom: var(--s-4); }
   .cases-tabs .tab { padding: 0 11px; font-size: 13px; }
-  .case-box { height: auto; padding: var(--s-4); }
-  .case-media--partner { flex: 0 0 280px; }
-  .case-media--moment { flex: 0 0 250px; }
-  .case-media--output { flex: 0 0 420px; }
+  .case-box { height: auto; padding: var(--s-4); gap: var(--s-3); }
+  .case-box--out { display: flex; flex-direction: column; gap: var(--s-3); }
+  .case-media--partner { flex: 0 0 260px; }
+  .case-media--moment { flex: 0 0 260px; }
+  .case-media--output { width: 100%; height: auto; aspect-ratio: 2 / 3; flex: none; }
+  .case-out-body { gap: var(--s-3); padding: 0; }
+  .case-step--out { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+  .case-reply { font-size: 17px; }
   #screen-time { --hm: 2; }
   .signal-tabs { gap: 6px; margin-bottom: var(--s-4); }
   .signal-tabs .tab { padding: 0 11px; font-size: 13px; }
@@ -707,7 +835,7 @@
             <p class="case-desc">银发独立钟表修复师，安静克制，习惯留意桌上旧物件。</p>
           </article>
 
-          <article class="card m-nolift span-4 case-box">
+          <article class="card m-nolift span-3 case-box">
             <div class="case-step"><span>+ 02 用户瞬间</span><span>照片与文字</span></div>
             <div class="case-media case-media--moment">
               <img src="assets/cases/input-mug.webp" alt="木桌上带深色斑点的歪口粗陶杯照片" width="640" height="640" loading="lazy">
@@ -715,12 +843,15 @@
             <p class="case-desc">顺手把之前那只歪口粗陶杯也摆在刚修好的小闹钟旁边，桌面看着顺眼多了。</p>
           </article>
 
-          <article class="card m-nolift span-5 case-box case-box--out">
-            <div class="case-step case-step--out"><span>→ 03 收到反馈</span><span>微缩同框回画</span></div>
+          <article class="card m-nolift span-6 case-box case-box--out">
             <div class="case-media case-media--output">
               <img src="assets/cases/output-lubai-mug.webp" alt="微缩比例的陆白靠在用户的斑点粗陶杯旁，桌边立着修好的金属小闹钟" width="640" height="960" loading="lazy" decoding="async">
             </div>
-            <p class="case-reply">“歪口配滴答声，这角落算是齐了。”</p>
+            <div class="case-out-body">
+              <div class="case-step case-step--out"><span>→ 03 收到反馈</span><span class="case-step__badge">微缩同框回画</span></div>
+              <p class="case-reply">“歪口配滴答声，这角落算是齐了。”</p>
+              <p class="case-out-meta">完整保留粗陶杯斑点与桌角金属小闹钟，微缩陆白自然靠杯入画。</p>
+            </div>
           </article>
         </div>
       </div>
@@ -737,7 +868,7 @@
             <p class="case-desc">几乎不说正常人话的蛋黄蛙，情绪全靠身体动作演出来。</p>
           </article>
 
-          <article class="card m-nolift span-4 case-box">
+          <article class="card m-nolift span-3 case-box">
             <div class="case-step"><span>+ 02 用户瞬间</span><span>纯文字记录</span></div>
             <div class="case-note-stage">
               <span class="case-note-kind">纯文字记录 / 未配图</span>
@@ -746,12 +877,15 @@
             <p class="case-desc">不用拍照也能发，随手丢下一句吐槽就行。</p>
           </article>
 
-          <article class="card m-nolift span-5 case-box case-box--out">
-            <div class="case-step case-step--out"><span>→ 03 收到反馈</span><span>实景喜剧回画</span></div>
+          <article class="card m-nolift span-6 case-box case-box--out">
             <div class="case-media case-media--output">
               <img src="assets/cases/output-naiwa-bed.webp" alt="奶蛙四脚摊平躺在皱巴巴的床单上，床头摆着白色闹钟，呆呆望着天花板" width="640" height="960" loading="lazy" decoding="async">
             </div>
-            <p class="case-reply">“……”</p>
+            <div class="case-out-body">
+              <div class="case-step case-step--out"><span>→ 03 收到反馈</span><span class="case-step__badge">实景喜剧回画</span></div>
+              <p class="case-reply">“……”</p>
+              <p class="case-out-meta">纯文字直出实景，床头闹钟与四脚摊平的肢体情绪一眼读懂。</p>
+            </div>
           </article>
         </div>
       </div>
@@ -768,7 +902,7 @@
             <p class="case-desc">嘴硬护短的黑粉双马尾少女，看见好吃的两秒破功。</p>
           </article>
 
-          <article class="card m-nolift span-4 case-box">
+          <article class="card m-nolift span-3 case-box">
             <div class="case-step"><span>+ 02 用户瞬间</span><span>照片与文字</span></div>
             <div class="case-media case-media--moment">
               <img src="assets/cases/input-dumplings.webp" alt="木桌上一盘焦脆煎饺、辣醋蘸碟和木筷的照片" width="640" height="857" loading="lazy">
@@ -776,12 +910,15 @@
             <p class="case-desc">今天实在懒得折腾做饭了，回家直接给自己下了一盘速冻饺子配醋。</p>
           </article>
 
-          <article class="card m-nolift span-5 case-box case-box--out">
-            <div class="case-step case-step--out"><span>→ 03 收到反馈</span><span>原物件融入画风</span></div>
+          <article class="card m-nolift span-6 case-box case-box--out">
             <div class="case-media case-media--output">
               <img src="assets/cases/output-limei-dumplings.webp" alt="栗莓托腮趴在暖灯木桌对面，鼓着嘴紧盯眼前那盘焦底煎饺和醋碟" width="640" height="960" loading="lazy" decoding="async">
             </div>
-            <p class="case-reply">“说是懒得折腾，这焦底脆得挺犯规啊。”</p>
+            <div class="case-out-body">
+              <div class="case-step case-step--out"><span>→ 03 收到反馈</span><span class="case-step__badge">原物件融入画风</span></div>
+              <p class="case-reply">“说是懒得折腾，这焦底脆得挺犯规啊。”</p>
+              <p class="case-out-meta">整盘焦脆煎饺、辣醋碟与木筷原样融入二次元插画，零贴图割裂。</p>
+            </div>
           </article>
         </div>
       </div>
@@ -798,7 +935,7 @@
             <p class="case-desc">上传 1 到 3 张自家猫狗、玩偶或自设照片，内测免费创建。</p>
           </article>
 
-          <article class="card m-nolift span-4 case-box">
+          <article class="card m-nolift span-3 case-box">
             <div class="case-step"><span>+ 02 用户瞬间</span><span>纯文字记录</span></div>
             <div class="case-note-stage">
               <span class="case-note-kind">清晨纯文字 / 未配图</span>
@@ -807,12 +944,15 @@
             <p class="case-desc">参考照仅保存在你本人的隔离空间，画里保留自家毛孩子花色。</p>
           </article>
 
-          <article class="card m-nolift span-5 case-box case-box--out">
-            <div class="case-step case-step--out"><span>→ 03 收到反馈</span><span>自家宠物回画</span></div>
+          <article class="card m-nolift span-6 case-box case-box--out">
             <div class="case-media case-media--output">
               <img src="assets/cases/output-siamese-coffee.webp" alt="蓝眼暹罗猫站在木桌上抬起前爪，嫌弃地盯着翻倒的冰美式玻璃杯和冰块" width="640" height="960" loading="lazy" decoding="async">
             </div>
-            <p class="case-reply">“啧，那么苦的东西洒了是它没福气。袖子先脱下来，别捂着冰。”</p>
+            <div class="case-out-body">
+              <div class="case-step case-step--out"><span>→ 03 收到反馈</span><span class="case-step__badge">自家宠物回画</span></div>
+              <p class="case-reply">“啧，那么苦的东西洒了是它没福气。袖子先脱下来，别捂着冰。”</p>
+              <p class="case-out-meta">保留自家蓝眼暹罗花色，翻倒玻璃杯与融化冰块在桌面完整呈现。</p>
+            </div>
           </article>
         </div>
       </div>
@@ -829,7 +969,7 @@
             <p class="case-desc">爱巡逻窗台的奶牛猫老大，嘴上嫌麻烦，心里把家划成地盘。</p>
           </article>
 
-          <article class="card m-nolift span-4 case-box">
+          <article class="card m-nolift span-3 case-box">
             <div class="case-step"><span>+ 02 用户瞬间</span><span>今日未记事</span></div>
             <div class="case-note-stage">
               <span class="case-note-kind">主动来信模式</span>
@@ -838,12 +978,15 @@
             <p class="case-desc">类似旅行青蛙的轻陪伴，没空写日记的日子也不会断联。</p>
           </article>
 
-          <article class="card m-nolift span-5 case-box case-box--out">
-            <div class="case-step case-step--out"><span>→ 03 收到反馈</span><span>主动寄来近况</span></div>
+          <article class="card m-nolift span-6 case-box case-box--out">
             <div class="case-media case-media--output">
               <img src="assets/cases/output-inkcat-window.webp" alt="墨点趴在暖气片上方的窗台上，一只白爪得意地按着一根鸽子羽毛看镜头" width="640" height="960" loading="lazy" decoding="async">
             </div>
-            <p class="case-reply">“哼，鸽子抢的那块地盘我盖了章。你早上馋哪一口？”</p>
+            <div class="case-out-body">
+              <div class="case-step case-step--out"><span>→ 03 收到反馈</span><span class="case-step__badge">主动寄来近况</span></div>
+              <p class="case-reply">“哼，鸽子抢的那块地盘我盖了章。你早上馋哪一口？”</p>
+              <p class="case-out-meta">窗台暖气片与白爪按住的鸽子羽毛细节完整保留，像一张随手寄来的明信片。</p>
+            </div>
           </article>
         </div>
       </div>
@@ -1131,6 +1274,10 @@
   </div>
 </footer>
 
+<div class="art-lightbox" id="art-lightbox" role="dialog" aria-modal="true" aria-label="画作原图预览" hidden>
+  <img id="art-lightbox-img" src="" alt="">
+</div>
+
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
@@ -1292,6 +1439,21 @@ if (sheet) {
     const item = byId.get(btn.getAttribute('data-cast-id'));
     if (item) btn.addEventListener('click', () => selectPartner(item, btn));
   });
+}
+
+const lightbox = document.getElementById('art-lightbox');
+const lightboxImg = document.getElementById('art-lightbox-img');
+if (lightbox && lightboxImg) {
+  const closeLightbox = () => { lightbox.hidden = true; lightboxImg.src = ''; };
+  document.querySelectorAll('.case-media--output img, .signal-media img, .gal-media img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt || '';
+      lightbox.hidden = false;
+    });
+  });
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lightbox.hidden) closeLightbox(); });
 }
 </script>
 </body>
