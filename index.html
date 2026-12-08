@@ -241,6 +241,54 @@
   color: var(--ink);
 }
 
+/* Section 2.5: 7-Day Screen-Time Proactive Feedback */
+#screen-time .section-head { margin-bottom: var(--s-4); }
+.signal-tabs { margin-bottom: var(--s-4); }
+.signal-panel[hidden] { display: none; }
+.signal-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--r-md); }
+.signal-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-5);
+  gap: var(--s-3);
+  height: 532px;
+  background: var(--bg);
+  border-color: var(--line-strong);
+}
+.signal-head { display: grid; gap: 4px; }
+.signal-head__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2); }
+.signal-head h3 { margin: 0; font-size: var(--t-card); font-weight: 500; color: var(--ink); }
+.signal-head span { font-size: var(--t-label); font-weight: 500; color: var(--muted); white-space: nowrap; }
+.signal-head p { margin: 0; font-size: var(--t-small); line-height: 1.45; color: var(--muted); }
+.signal-media {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface);
+}
+.signal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+  display: block;
+}
+.signal-media img.signal-img--inkcat { object-position: center 62%; }
+.signal-media img.signal-img--shenyan { object-position: center 52%; }
+.signal-media img.signal-img--orangecat { object-position: center 54%; }
+.signal-media img.signal-img--lubai { object-position: center 40%; }
+.signal-media img.signal-img--xiewuchen { object-position: center 36%; }
+.signal-media img.signal-img--corgi { object-position: center 52%; }
+.signal-reply {
+  margin: 0;
+  font-size: var(--t-small);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--ink);
+}
+
 /* Section 3: Dark Gallery Band (3 open contrasting cases) */
 #gallery .section-head { margin-bottom: var(--s-5); }
 .gal-card {
@@ -454,6 +502,7 @@
   .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 288px; }
   .case-box { height: 428px; padding: var(--s-4); }
   .case-media--moment { flex: 0 0 200px; }
+  .signal-card { height: 432px; padding: var(--s-4); gap: var(--s-2); }
   .gal-card { height: 460px; padding: var(--s-4); }
   .cast-spot, .cast-sheet-frame { height: 456px; }
   .cast-spot { padding: var(--s-4); gap: var(--s-2); }
@@ -477,6 +526,10 @@
   #cases .case-box .case-step { grid-column: 2; grid-row: 1; }
   #cases .case-box .case-title { grid-column: 2; grid-row: 2; }
   #cases .case-box .case-desc, #cases .case-box .case-reply { grid-column: 2; grid-row: 3; align-self: center; }
+  #screen-time .signal-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: var(--s-5); height: 212px; padding: var(--s-4); }
+  #screen-time .signal-head { grid-column: 1; grid-row: 1; }
+  #screen-time .signal-reply { grid-column: 1; grid-row: 2; align-self: end; }
+  #screen-time .signal-media { grid-column: 2; grid-row: 1 / span 2; height: 100%; }
   #gallery .gal-card { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: var(--s-5); height: 212px; padding: var(--s-4); }
   #gallery .gal-head { grid-column: 1; grid-row: 1; }
   #gallery .gal-reply { grid-column: 1; grid-row: 2; align-self: end; }
@@ -502,6 +555,11 @@
   .case-media--partner { flex: 0 0 280px; }
   .case-media--moment { flex: 0 0 250px; }
   .case-media--output { flex: 0 0 420px; }
+  #screen-time { --hm: 2; }
+  .signal-tabs { gap: 6px; margin-bottom: var(--s-4); }
+  .signal-tabs .tab { padding: 0 11px; font-size: 13px; }
+  .signal-card { height: auto; padding: var(--s-4); gap: var(--s-3); }
+  .signal-media { flex: 0 0 320px; }
   #gallery { --hm: 2; }
   .gal-card { height: auto; padding: var(--s-4); gap: var(--s-3); }
   .gal-media { flex: 0 0 272px; }
@@ -556,10 +614,10 @@
               <span class="t-card">三框对照样例</span>
               <span class="t-small muted">看伙伴、用户瞬间与最终回画的完整对应</span>
             </a>
-            <a class="menu-card span-4" href="#gallery">
-              <div class="panel"><img class="frame__img" src="assets/cases/nav-dafeiyu.webp" alt="不同伙伴风格的多样回信作品" width="520" height="390" loading="lazy"></div>
-              <span class="t-card">更多回信样例</span>
-              <span class="t-small muted">雨天翻车、加班同框与不发消息时的主动来信</span>
+            <a class="menu-card span-4" href="#screen-time">
+              <div class="panel"><img class="frame__img" src="assets/cases/signal-inkcat-block.webp" alt="黑白猫墨点在深夜按住发亮手机屏幕的主动反馈画面" width="600" height="900" loading="lazy"></div>
+              <span class="t-card">作息主动反馈</span>
+              <span class="t-small muted">连续七天深夜刷屏，不同脾气拦着睡或陪着刷</span>
             </a>
             <a class="menu-card span-4" href="#cast">
               <div class="panel"><img class="frame__img" src="assets/cases/nav-today.webp" alt="拾光 App 今日主页与伙伴图鉴" width="424" height="318" loading="lazy"></div>
@@ -569,7 +627,7 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#gallery">更多回信</a></div>
+      <div class="nav__item"><a class="nav__link" href="#screen-time">主动反馈</a></div>
       <div class="nav__item"><a class="nav__link" href="#cast">伙伴阵容</a></div>
       <div class="nav__item"><a class="nav__link" href="#download">下载</a></div>
     </nav>
@@ -792,7 +850,95 @@
     </div>
   </section>
 
-  <!-- Screen 3: Dark Gallery Band (dealt rhythm: dark-band) -->
+  <!-- Screen 3: 7-Day Screen-Time Proactive Feedback -->
+  <section class="section ground-surface" id="screen-time" aria-labelledby="screen-time-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="screen-time-h">读懂手机作息，主动画来回信。<br><span class="muted">连续深夜刷屏，拦着睡或陪着刷。</span></h2>
+      </div>
+
+      <div class="tabs signal-tabs" role="tablist" aria-label="屏幕时长主动反馈样例分组">
+        <button class="tab" type="button" role="tab" id="tab-signal-night" aria-selected="true" aria-controls="panel-signal-night">当晚深夜反馈</button>
+        <button class="tab" type="button" role="tab" id="tab-signal-more" aria-selected="false" aria-controls="panel-signal-more">次日回望与早睡奖励</button>
+      </div>
+
+      <div class="signal-panel" id="panel-signal-night" role="tabpanel" aria-labelledby="tab-signal-night" tabindex="0">
+        <div class="grid">
+          <article class="card m-nolift span-4 signal-card">
+            <div class="signal-head">
+              <div class="signal-head__row"><h3>墨点</h3><span>当晚 23:20 · 拦屏催睡</span></div>
+              <p>观测：近 7 天有 6 晚深夜刷手机，今晚又亮到十一点多。</p>
+            </div>
+            <div class="signal-media">
+              <img class="signal-img--inkcat" src="assets/cases/signal-inkcat-block.webp" alt="黑白奶牛猫墨点深夜站在桌角，抬起白爪按住发亮的手机屏幕，半耷着眼盯住镜头" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <p class="signal-reply">“啧，这都几点了还盯着看，眼睛不要了我可没法帮你捡回来。”</p>
+          </article>
+
+          <article class="card m-nolift span-4 signal-card">
+            <div class="signal-head">
+              <div class="signal-head__row"><h3>沈厌</h3><span>当晚 23:40 · 一起熬夜摸鱼</span></div>
+              <p>观测：近 7 天有 6 晚深夜刷手机，今晚又刷到快零点。</p>
+            </div>
+            <div class="signal-media">
+              <img class="signal-img--shenyan" src="assets/cases/signal-shenyan-together.webp" alt="沈厌脱去黑皮衣靠在昏暗沙发上，身旁手机屏幕亮着微光，散漫地陪着熬夜" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <p class="signal-reply">“还没困啊，那我也不走了，反正今晚也没什么正经事。”</p>
+          </article>
+
+          <article class="card m-nolift span-4 signal-card">
+            <div class="signal-head">
+              <div class="signal-head__row"><h3>大橘</h3><span>当晚 23:10 · 瘫着一起刷</span></div>
+              <p>观测：近 7 天有 6 晚深夜刷手机，今晚十一点还在滑屏。</p>
+            </div>
+            <div class="signal-media">
+              <img class="signal-img--orangecat" src="assets/cases/signal-orangecat-slack.webp" alt="胖橘猫大橘瘫在暗处沙发上，一只肥爪搭在发光手机边沿，半眯死鱼眼斜睨屏幕" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <p class="signal-reply">“行吧你刷你的，我就趴这儿陪着，反正我也没打算闭眼。”</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="signal-panel" id="panel-signal-more" role="tabpanel" aria-labelledby="tab-signal-more" tabindex="0" hidden>
+        <div class="grid">
+          <article class="card m-nolift span-4 signal-card">
+            <div class="signal-head">
+              <div class="signal-head__row"><h3>陆白</h3><span>次日 10:15 · 温和回望</span></div>
+              <p>观测：近 7 天有 5 晚熬夜刷屏，昨晚又刷很晚，次日来信。</p>
+            </div>
+            <div class="signal-media">
+              <img class="signal-img--lubai" src="assets/cases/signal-lubai-nextday.webp" alt="清晨窗边木桌前，陆白一手拿镊子修旧怀表，一手把手机屏幕朝下扣在桌角" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <p class="signal-reply">“昨晚又刷到挺晚吧，今晚要是还不想睡，我这儿有块老表等着修，你来帮我扶齿轮也行。”</p>
+          </article>
+
+          <article class="card m-nolift span-4 signal-card">
+            <div class="signal-head">
+              <div class="signal-head__row"><h3>谢无尘</h3><span>当晚 23:30 · 古风转译</span></div>
+              <p>观测：近 7 天持续深夜用机，古风伙伴译成灯下耗神。</p>
+            </div>
+            <div class="signal-media">
+              <img class="signal-img--xiewuchen" src="assets/cases/signal-xiewuchen-period.webp" alt="古风剑客谢无尘在暖灯木案前以剑鞘拨暗烛火，另一手推来一盏温热的粗陶茶" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <p class="signal-reply">“更深了还不肯歇？茶给你温上了，喝两口暖暖身子，余下的事留到明朝也来得及。”</p>
+          </article>
+
+          <article class="card m-nolift span-4 signal-card">
+            <div class="signal-head">
+              <div class="signal-head__row"><h3>芝士</h3><span>次日 09:30 · 早睡回暖奖励</span></div>
+              <p>观测：最近连着两晚比前几天早放下了手机，上午送奖章。</p>
+            </div>
+            <div class="signal-media">
+              <img class="signal-img--corgi" src="assets/cases/signal-corgi-reward.webp" alt="大耳柯基芝士开心趴在木桌边，扣放的手机旁边放着一枚毛线缠成的早睡小勋章" width="600" height="900" loading="lazy" decoding="async">
+            </div>
+            <p class="signal-reply">“嘿嘿我发现了哦，这两晚你都早早把手机扣下了，这个早睡小勋章是我拿网球毛线搓的，别嫌弃啊！”</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 4: Dark Gallery Band (dealt rhythm: dark-band) -->
   <section class="section ground-inverse" id="gallery" aria-labelledby="gallery-h">
     <div class="wrap">
       <div class="section-head">
@@ -962,6 +1108,7 @@
           <h3>内容</h3>
           <ul>
             <li><a href="#cases">效果样例</a></li>
+            <li><a href="#screen-time">作息主动反馈</a></li>
             <li><a href="#gallery">更多回信</a></li>
             <li><a href="#cast">伙伴阵容</a></li>
           </ul>
@@ -1053,10 +1200,9 @@ if (navEl && navToggle) {
   new MutationObserver(syncMenuFocus).observe(navEl, { attributes: true, attributeFilter: ['class'] });
 }
 
-const casesTabs = document.querySelector('.cases-tabs');
-if (casesTabs) {
-  const tabBtns = [...casesTabs.querySelectorAll('[role="tab"]')];
-  casesTabs.addEventListener('keydown', e => {
+document.querySelectorAll('.tabs[role="tablist"]').forEach(tablist => {
+  const tabBtns = [...tablist.querySelectorAll('[role="tab"]')];
+  tablist.addEventListener('keydown', e => {
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       e.stopPropagation();
       return;
@@ -1068,7 +1214,7 @@ if (casesTabs) {
       target?.focus();
     }
   }, true);
-}
+});
 
 const CAST = [
   { id: 'shenyan', group: '人气男主', name: '沈厌', tag: '散漫纵容的共谋者', img: 'cast-shenyan', bio: '对外人冷淡散漫，唯独对你从不讲大道理，带着把麻烦替你挡在外头的兜底感。', lines: [['项目会拖到九点半出门撞暴雨', '“会拖到这时候够离谱了，雨还想加戏？先别淋。”'], ['给客厅装好落地灯通上电', '“两趟家居城没白跑，这光，像家了。”']] },
