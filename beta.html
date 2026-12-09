@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>拾光 · Withmo — 内测邀请与下载</title>
+  <meta name="description" content="拾光（Withmo）Android 内测邀请页：一键复制专属内测邀请码并下载最新正式签名安装包，注册登录后领取 28 次伙伴回应。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="你收到一份「拾光 · Withmo」内测邀请" />
+  <meta property="og:description" content="把日常小事发给喜欢的伙伴，收一幅带着它性格和话语的温柔回信。点开领取内测资格与 28 次回应。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://withmo.app/beta" />
+  <meta property="og:image" content="https://withmo.app/assets/cases/hero-corgi-ginkgo.webp" />
+  <meta name="theme-color" content="#F6F1E7" />
+  <style>
+    :root {
+      --canvas: #F6F1E7;
+      --surface: #FFFDF9;
+      --surface-muted: #EFE7DA;
+      --ink: #1C1815;
+      --ink-secondary: #584E45;
+      --ink-tertiary: #8A7F74;
+      --accent: #D65A3F;
+      --accent-hover: #BE4930;
+      --accent-soft: #FCECE7;
+      --brand: #476348;
+      --brand-soft: #E8EFE6;
+      --border: rgba(44, 34, 24, 0.11);
+      --border-strong: rgba(44, 34, 24, 0.22);
+      --shadow: 0 12px 32px rgba(38, 28, 18, 0.07), 0 2px 6px rgba(38, 28, 18, 0.04);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    .webview-tip {
+      display: none;
+      background: #1C1815;
+      color: #FFFDF9;
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .webview-tip strong { color: #FFD3C6; }
+    .webview-tip.show { display: block; }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+    .top-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFDF9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(214, 90, 63, 0.28);
+    }
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .brand-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .lede {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .invite-box {
+      display: none;
+      background: var(--canvas);
+      border: 1px dashed rgba(214, 90, 63, 0.45);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .invite-box.show { display: block; }
+    .invite-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .invite-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .invite-perk {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+    .code-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .code-text {
+      flex: 1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-all;
+      user-select: all;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .copy-btn.copied {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFDF9;
+    }
+    .ios-note {
+      display: none;
+      background: var(--surface-muted);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+    .ios-note.show { display: block; }
+    .primary-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 18px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #FFFDF9;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(214, 90, 63, 0.28);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .primary-btn:hover { background: var(--accent-hover); }
+    .primary-btn:active { transform: scale(0.99); }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+    .mirror-row {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+    .mirror-row a {
+      color: var(--brand);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .toast {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .steps strong { color: var(--ink); }
+    .notes-box {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      background: var(--canvas);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+    .sha {
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--ink-tertiary);
+      word-break: break-all;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      margin-top: 18px;
+    }
+    .footer a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="webview-tip" class="webview-tip" role="alert">
+    检测到正在微信 / 小红书内打开：请先点下方复制邀请码，再点右上角 <strong>「···」→「在浏览器打开」</strong> 下载安装包。
+  </div>
+
+  <main class="wrap">
+    <header class="top-brand">
+      <a class="brand-link" href="https://withmo.app/">
+        <span class="brand-mark">拾</span>
+        <span class="brand-name">拾光 · Withmo</span>
+      </a>
+      <span class="brand-pill" id="version-pill">Android 内测版</span>
+    </header>
+
+    <section class="card">
+      <div class="eyebrow" id="eyebrow-badge">✦ 限量内测通道</div>
+      <h1 id="headline">下载拾光 Android 内测版</h1>
+      <p class="lede" id="subhead">记下今天的一件小事，让喜欢的伙伴给你画一幅带着性格与心意的温柔回信。</p>
+
+      <div id="invite-box" class="invite-box">
+        <div class="invite-head">
+          <span class="invite-label">你的专属内测邀请码（一人一码）</span>
+          <span class="invite-perk">兑换领 28 次回应</span>
+        </div>
+        <div class="code-row">
+          <span id="invite-code-text" class="code-text"></span>
+          <button id="copy-code-btn" type="button" class="copy-btn">复制邀请码</button>
+        </div>
+      </div>
+
+      <div id="ios-note" class="ios-note">
+        检测到当前为 iOS 设备：<strong>iOS TestFlight 内测即将开放</strong>，当前优先开放 Android 体验。你可以先点上方复制保存你的专属邀请码，或用安卓设备下载体验。
+      </div>
+
+      <a id="download-btn" class="primary-btn" href="#" rel="noopener noreferrer">
+        <span id="download-btn-label">下载最新 Android 安装包</span>
+      </a>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <div class="meta-row">
+        <span id="meta-version">正在读取最新版本…</span>
+        <span>·</span>
+        <span>Android 8.0+ (arm64)</span>
+        <span>·</span>
+        <span>支持后续免重装热更新</span>
+      </div>
+      <div id="mirror-row" class="mirror-row" style="display:none;">
+        下载较慢？<a id="mirror-link" href="#" rel="noopener noreferrer">切换备用镜像下载</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">三步开始体验</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div><strong>下载并安装拾光</strong>：点击上方按钮下载 APK，安装时若系统提示「未知来源应用」点允许即可（从本版起采用正式签名并开启热更新，后续升级极少需要重新下载）。</div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div><strong>邮箱注册登录</strong>：打开拾光，输入常用邮箱完成注册并登录。</div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div><strong>粘贴内测码领 28 次回应</strong>：进入底部 <strong>「我的」→「回应次数」</strong>，粘贴专属邀请码即可立即解锁 28 次伙伴回应。</div>
+        </li>
+      </ol>
+      <div id="release-notes" class="notes-box" style="display:none;"></div>
+      <div id="apk-sha" class="sha" style="display:none;"></div>
+    </section>
+
+    <footer class="footer">
+      <a href="https://withmo.app/">产品官网</a>·
+      <a href="https://withmo.app/privacy">隐私政策</a>·
+      <a href="https://withmo.app/terms">服务条款</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var MANIFEST_URL = 'https://pzoxvdriydmsjeoueiac.supabase.co/storage/v1/object/public/releases/update-manifest.json';
+      var ALLOWED_PREFIXES = [
+        'https://pzoxvdriydmsjeoueiac.supabase.co/storage/v1/object/public/releases/',
+        'https://github.com/YichenBC/withmo-site/releases/download/'
+      ];
+      var FALLBACK_APK = {
+        version: '0.17.3',
+        versionCode: 95,
+        apkUrl: 'https://github.com/YichenBC/withmo-site/releases/download/v0.17.3/withmo-0.17.3-v95-arm64.apk',
+        mirrorUrl: 'https://github.com/YichenBC/withmo-site/releases/download/v0.17.3/withmo-0.17.3-v95-arm64.apk',
+        notes: '新版图文创作设定、自定义伙伴官方同款角色模板、作品详情页整理，以及正式签名与免重装热更新底座。'
+      };
+
+      // Detect WeChat / Xiaohongshu / QQ / Weibo in-app WebView + iOS
+      var ua = navigator.userAgent || '';
+      if (/MicroMessenger|xhsminiapp|XiaoHongShu|QQ\/|Weibo/i.test(ua)) {
+        document.getElementById('webview-tip').classList.add('show');
+      }
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        document.getElementById('ios-note').classList.add('show');
+      }
+
+      // Extract invite code safely from URL hash (#WM-... or #invite=WM-...) or query (?invite=WM-... / ?code=WM-...)
+      function extractInviteCode() {
+        var raw = '';
+        var hash = (window.location.hash || '').replace(/^#/, '').trim();
+        if (hash) {
+          var hashParams = new URLSearchParams(hash);
+          raw = hashParams.get('invite') || hashParams.get('code') || hash;
+        }
+        if (!raw && window.location.search) {
+          var q = new URLSearchParams(window.location.search);
+          raw = q.get('invite') || q.get('code') || '';
+          if (raw && window.history && window.history.replaceState) {
+            // Move query code into hash so future reloads/referers don't leak it in server logs
+            window.history.replaceState(null, '', window.location.pathname + '#' + encodeURIComponent(raw));
+          }
+        }
+        try { raw = decodeURIComponent(raw); } catch (e) {}
+        raw = String(raw || '').trim().toUpperCase();
+        if (!/^[A-Z0-9][A-Z0-9\-_]{7,60}$/.test(raw)) return '';
+        return raw;
+      }
+
+      var inviteCode = extractInviteCode();
+      var downloadBtn = document.getElementById('download-btn');
+      var downloadLabel = document.getElementById('download-btn-label');
+      var copyBtn = document.getElementById('copy-code-btn');
+      var toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+      }
+
+      function copyText(text) {
+        if (!text) return Promise.resolve(false);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      if (inviteCode) {
+        document.getElementById('invite-box').classList.add('show');
+        document.getElementById('invite-code-text').textContent = inviteCode;
+        document.getElementById('eyebrow-badge').textContent = '✦ 专属内测邀请';
+        document.getElementById('headline').textContent = '你收到一份拾光内测邀请';
+        downloadLabel.textContent = '复制邀请码并下载 Android 安装包';
+      }
+
+      copyBtn.addEventListener('click', function () {
+        copyText(inviteCode).then(function (ok) {
+          if (ok) {
+            copyBtn.textContent = '✓ 已复制';
+            copyBtn.classList.add('copied');
+            showToast('邀请码已复制！安装登录后到「我的 → 回应次数」粘贴即可领取 28 次回应。');
+            setTimeout(function () {
+              copyBtn.textContent = '复制邀请码';
+              copyBtn.classList.remove('copied');
+            }, 2500);
+          } else {
+            showToast('请长按上方邀请码手动复制。');
+          }
+        });
+      });
+
+      downloadBtn.addEventListener('click', function () {
+        if (inviteCode) {
+          copyText(inviteCode).then(function (ok) {
+            if (ok) showToast('已自动复制邀请码并开始下载安装包！');
+          });
+        }
+      });
+
+      function isSafeApkUrl(url) {
+        if (typeof url !== 'string') return false;
+        return ALLOWED_PREFIXES.some(function (prefix) { return url.indexOf(prefix) === 0; }) && /\.apk($|\?)/i.test(url);
+      }
+
+      function applyManifest(m) {
+        var ver = (m && typeof m.version === 'string' && m.version) ? m.version : FALLBACK_APK.version;
+        var build = (m && typeof m.versionCode === 'number') ? m.versionCode : FALLBACK_APK.versionCode;
+        var apkUrl = (m && isSafeApkUrl(m.apkUrl)) ? m.apkUrl : FALLBACK_APK.apkUrl;
+        downloadBtn.setAttribute('href', apkUrl);
+        document.getElementById('version-pill').textContent = 'v' + ver + ' · Build ' + build;
+        document.getElementById('meta-version').textContent = '最新版 v' + ver + ' (Build ' + build + ')';
+        if (inviteCode) {
+          downloadLabel.textContent = '复制邀请码并下载 v' + ver + ' 安装包';
+        } else {
+          downloadLabel.textContent = '下载 v' + ver + ' Android 安装包';
+        }
+        if (apkUrl !== FALLBACK_APK.mirrorUrl) {
+          document.getElementById('mirror-link').setAttribute('href', FALLBACK_APK.mirrorUrl);
+          document.getElementById('mirror-row').style.display = 'block';
+        }
+        var notes = (m && typeof m.notes === 'string' && m.notes.trim()) ? m.notes.trim() : FALLBACK_APK.notes;
+        if (notes) {
+          var notesEl = document.getElementById('release-notes');
+          notesEl.textContent = '本版更新：' + notes;
+          notesEl.style.display = 'block';
+        }
+        if (m && typeof m.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(m.sha256)) {
+          var shaEl = document.getElementById('apk-sha');
+          shaEl.textContent = 'APK SHA-256: ' + m.sha256;
+          shaEl.style.display = 'block';
+        }
+      }
+
+      applyManifest(FALLBACK_APK);
+
+      fetch(MANIFEST_URL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) { if (data && data.apkUrl) applyManifest(data); })
+        .catch(function () { /* keep fallback */ });
+    })();
+  </script>
+</body>
+</html>
