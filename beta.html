@@ -366,12 +366,15 @@
       <div class="meta-row">
         <span id="meta-version">正在读取最新版本…</span>
         <span>·</span>
-        <span>Android 8.0+ (arm64)</span>
+        <span id="meta-platform">Android 8.0+ (arm64)</span>
         <span>·</span>
         <span>支持后续免重装热更新</span>
       </div>
       <div id="mirror-row" class="mirror-row" style="display:none;">
         下载较慢？<a id="mirror-link" href="#" rel="noopener noreferrer">切换备用镜像下载</a>
+      </div>
+      <div id="ios-alt-row" class="mirror-row" style="display:none;">
+        使用 iPhone / iPad？<a id="ios-alt-link" href="#" rel="noopener noreferrer">前往 iOS TestFlight 内测</a>
       </div>
     </section>
 
@@ -380,7 +383,7 @@
       <ol class="steps">
         <li>
           <span class="step-num">1</span>
-          <div><strong>下载并安装拾光</strong>：点击上方按钮下载 APK，安装时若系统提示「未知来源应用」点允许即可（从本版起采用正式签名并开启热更新，后续升级极少需要重新下载）。</div>
+          <div id="step1-desc"><strong>下载并安装拾光</strong>：点击上方按钮下载 APK，安装时若系统提示「未知来源应用」点允许即可（从本版起采用正式签名并开启热更新，后续升级极少需要重新下载）。</div>
         </li>
         <li>
           <span class="step-num">2</span>
@@ -419,10 +422,11 @@
 
       // Detect WeChat / Xiaohongshu / QQ / Weibo in-app WebView + iOS
       var ua = navigator.userAgent || '';
+      var isIos = /iPhone|iPad|iPod/i.test(ua);
       if (/MicroMessenger|xhsminiapp|XiaoHongShu|QQ\/|Weibo/i.test(ua)) {
         document.getElementById('webview-tip').classList.add('show');
       }
-      if (/iPhone|iPad|iPod/i.test(ua)) {
+      if (isIos) {
         document.getElementById('ios-note').classList.add('show');
       }
 
@@ -511,7 +515,11 @@
       downloadBtn.addEventListener('click', function () {
         if (inviteCode) {
           copyText(inviteCode).then(function (ok) {
-            if (ok) showToast('已自动复制邀请码并开始下载安装包！');
+            if (ok) {
+              var href = downloadBtn.getAttribute('href') || '';
+              var isAppleLink = href.indexOf('https://testflight.apple.com/') === 0 || href.indexOf('https://apps.apple.com/') === 0;
+              showToast(isAppleLink ? '已自动复制邀请码，正在跳转 Apple 安装页！' : '已自动复制邀请码并开始下载安装包！');
+            }
           });
         }
       });
@@ -521,21 +529,56 @@
         return ALLOWED_PREFIXES.some(function (prefix) { return url.indexOf(prefix) === 0; }) && /\.apk($|\?)/i.test(url);
       }
 
+      function isSafeIosUrl(url) {
+        if (typeof url !== 'string') return false;
+        return url.indexOf('https://testflight.apple.com/join/') === 0 || url.indexOf('https://apps.apple.com/') === 0;
+      }
+
       function applyManifest(m) {
         var ver = (m && typeof m.version === 'string' && m.version) ? m.version : FALLBACK_APK.version;
         var build = (m && typeof m.versionCode === 'number') ? m.versionCode : FALLBACK_APK.versionCode;
         var apkUrl = (m && isSafeApkUrl(m.apkUrl)) ? m.apkUrl : FALLBACK_APK.apkUrl;
-        downloadBtn.setAttribute('href', apkUrl);
-        document.getElementById('version-pill').textContent = 'v' + ver + ' · Build ' + build;
-        document.getElementById('meta-version').textContent = '最新版 v' + ver + ' (Build ' + build + ')';
-        if (inviteCode) {
-          downloadLabel.textContent = '复制邀请码并下载 v' + ver + ' 安装包';
+        var iosInfo = (m && m.ios && typeof m.ios === 'object') ? m.ios : null;
+        var iosUrl = iosInfo && isSafeIosUrl(iosInfo.appStoreUrl) ? iosInfo.appStoreUrl
+          : (iosInfo && isSafeIosUrl(iosInfo.testflightUrl) ? iosInfo.testflightUrl : '');
+        var iosIsStore = !!(iosInfo && isSafeIosUrl(iosInfo.appStoreUrl));
+
+        if (isIos && iosUrl) {
+          var iosVer = (typeof iosInfo.version === 'string' && iosInfo.version) ? iosInfo.version : ver;
+          downloadBtn.setAttribute('href', iosUrl);
+          document.getElementById('ios-note').classList.remove('show');
+          document.getElementById('version-pill').textContent = 'iOS v' + iosVer + (iosIsStore ? ' · App Store' : ' · TestFlight');
+          document.getElementById('meta-version').textContent = 'iOS 最新版 v' + iosVer + (iosInfo.buildNumber ? ' (Build ' + iosInfo.buildNumber + ')' : '');
+          document.getElementById('meta-platform').textContent = iosIsStore ? 'iOS 15.1+ (App Store)' : 'iOS 15.1+ (TestFlight)';
+          downloadLabel.textContent = inviteCode
+            ? (iosIsStore ? '复制邀请码并前往 App Store 下载' : '复制邀请码并加入 iOS TestFlight')
+            : (iosIsStore ? '前往 App Store 下载 v' + iosVer : '加入 iOS TestFlight 内测 (v' + iosVer + ')');
+          document.getElementById('step1-desc').innerHTML = iosIsStore
+            ? '<strong>安装拾光 iOS 版</strong>：点击上方按钮前往 App Store 下载安装（已开启免重装热更新，后续升级极少需要重装）。'
+            : '<strong>通过 TestFlight 安装拾光</strong>：如未安装 Apple 官方免费应用「TestFlight」，请先在 App Store 下载，再点上方按钮加入内测并安装。';
+          document.getElementById('mirror-row').style.display = 'none';
+          document.getElementById('ios-alt-row').style.display = 'none';
         } else {
-          downloadLabel.textContent = '下载 v' + ver + ' Android 安装包';
-        }
-        if (apkUrl !== FALLBACK_APK.mirrorUrl) {
-          document.getElementById('mirror-link').setAttribute('href', FALLBACK_APK.mirrorUrl);
-          document.getElementById('mirror-row').style.display = 'block';
+          downloadBtn.setAttribute('href', apkUrl);
+          document.getElementById('version-pill').textContent = 'v' + ver + ' · Build ' + build;
+          document.getElementById('meta-version').textContent = '最新版 v' + ver + ' (Build ' + build + ')';
+          document.getElementById('meta-platform').textContent = 'Android 8.0+ (arm64)';
+          if (inviteCode) {
+            downloadLabel.textContent = '复制邀请码并下载 v' + ver + ' 安装包';
+          } else {
+            downloadLabel.textContent = '下载 v' + ver + ' Android 安装包';
+          }
+          if (apkUrl !== FALLBACK_APK.mirrorUrl) {
+            document.getElementById('mirror-link').setAttribute('href', FALLBACK_APK.mirrorUrl);
+            document.getElementById('mirror-row').style.display = 'block';
+          }
+          if (iosUrl) {
+            var iosAltRow = document.getElementById('ios-alt-row');
+            var iosAltLink = document.getElementById('ios-alt-link');
+            iosAltLink.setAttribute('href', iosUrl);
+            iosAltLink.textContent = iosIsStore ? '前往 App Store 下载' : '前往 iOS TestFlight 内测';
+            iosAltRow.style.display = 'block';
+          }
         }
         var notes = (m && typeof m.notes === 'string' && m.notes.trim()) ? m.notes.trim() : FALLBACK_APK.notes;
         if (notes) {
@@ -543,7 +586,7 @@
           notesEl.textContent = '本版更新：' + notes;
           notesEl.style.display = 'block';
         }
-        if (m && typeof m.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(m.sha256)) {
+        if (!isIos && m && typeof m.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(m.sha256)) {
           var shaEl = document.getElementById('apk-sha');
           shaEl.textContent = 'APK SHA-256: ' + m.sha256;
           shaEl.style.display = 'block';
